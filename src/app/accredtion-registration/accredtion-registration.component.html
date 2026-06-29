@@ -1,0 +1,456 @@
+<div class="academySignup">
+  <div class="container">
+      <div class="card border-0">
+          <div class="text-center mb-3 mb-md-4">
+              <h1 class="mb-lg-3">Accreditation's Information</h1>
+              <h5>Welcome ! Please register to your account.</h5>
+          </div>
+          <form  autocomplete="off" [formGroup]="accreditationForm" autocomplete="off">
+            <div class="row justify-content-center align-items-center   mb-3">
+                <div class="col-auto">
+                      <div class="profile-image-competetion-registration">
+                          <i (click)="fileInput.click()">
+                              <ng-container *ngIf="profilePicUrl; else demoProfilePic">
+                                  <img [src]="profilePicUrl" class="img-fluid" alt="profile photo">
+                              </ng-container>
+                              <ng-template #demoProfilePic>
+                                  <img src="assets/images/placeholderProfile.png" class="img-fluid" alt="">
+                              </ng-template>
+                              <i class="fa-solid fa-plus profile-plus">
+                                  <input type="file" class="form-control" #fileInput (change)="uploadDocument(fileInput.files, 'profile')" [hidden]="true"
+                                      accept=".png, .jpg, .jpeg">
+                              </i>
+                          </i>
+
+                      </div>
+
+                      <div *ngIf="accreditationForm.get('imgPath')?.touched && accreditationForm.get('imgPath')?.value==''">
+                        <div class="me-2 text-danger">Image Required</div>
+                      </div>
+              
+                </div>
+            </div>
+
+            <div class="row mt-3">
+              <div class="col-12 mb-2">
+                      <h3 class="blue-heading text-uppercase">Personal Information</h3>
+              </div>
+              <div class="col-sm-12 mb-3">
+                  <span class="inputIcon">
+                    <input  type="text" class="form-control"
+                              placeholder="Enter Full Name*" formControlName="name" minlength="1" maxlength="255" Onlystring/>
+                  </span>
+
+                  <div *ngIf="accreditationForm.get('name')?.touched ">
+                    <div class="me-2 text-danger">
+                      <ng-container *ngIf="accreditationForm.get('name')?.errors?.['required']">
+                      Name is Required
+                    </ng-container>
+                    <ng-container *ngIf="accreditationForm.get('name')?.errors?.['minlength'] || accreditationForm.get('name')?.errors?.['minlength']">
+                      Enter Valid Name
+                    </ng-container>
+
+                    </div>
+                  </div>
+                  
+              </div>
+
+
+              <!-- <div class="col-sm-6 mb-3">
+                <span class="inputIcon">
+                  <input  type="text" class="form-control"
+                            placeholder="Enter Preferred Name on Accreditation*" formControlName="preferedName"  minlength="1" maxlength="255" Onlystring/>
+                </span>
+                <div *ngIf="accreditationForm.get('preferedName')?.touched">
+                  <div class="me-2 text-danger">
+                  <ng-container *ngIf="accreditationForm.get('preferedName')?.errors?.['required']">  
+                    Accreditation Name Required
+                  </ng-container>
+
+                  <ng-container *ngIf="accreditationForm.get('preferedName')?.errors?.['minlength'] || accreditationForm.get('preferedName')?.errors?.['maxlength']">  
+                   Enter Valid Accreditation Name Required
+                  </ng-container>
+                  </div>
+                </div>
+
+              </div> -->
+              
+              <div class="col-sm-6 mb-3">
+                <span class="inputIcon">
+                  <mat-form-field appearance="fill"   class="w-100" (click)="datePicker.open()" (keypress)="false"  [floatLabel]="'never'">
+                    <!-- <mat-label>Date of Birth</mat-label> -->
+                    <input matInput [matDatepicker]="datePicker" formControlName="dob"  placeholder="Date of Birth*">
+                    <mat-datepicker-toggle matSuffix [for]="datePicker"></mat-datepicker-toggle>
+                    <mat-datepicker #datePicker></mat-datepicker>
+                  </mat-form-field>
+                </span>
+
+                <div *ngIf="accreditationForm.get('dob')?.touched && accreditationForm.get('dob')?.errors?.['required']">
+                  <div class="me-2 text-danger">Date of Birth Required</div>
+                </div>
+              </div>
+
+              <div class="col-sm-6 mb-3">
+                <span class="inputIcon">
+                  <select formControlName="gender" class="form-select">
+                    <option value="">Select Gender*</option>
+                    <option value="M">Male</option>
+                    <option value="F">Female</option>
+                    <option value="T">Transgender</option>
+                  </select>
+                </span>
+                <div *ngIf="accreditationForm.get('gender')?.touched && accreditationForm.get('gender')?.errors?.['required']">
+                  <div class="me-2 text-danger">Gender Required</div>
+                </div>
+              </div>
+
+              <!-- <div class="col-sm-12 mb-3">
+                <span class="inputIcon">
+                 <textarea class="form-control" formControlName="address" placeholder="Enter Address*"  rows="20" minlength="1" maxlength="255" appAlphanumericSpecial></textarea>
+                </span>
+                <div *ngIf="accreditationForm.get('address')?.touched">
+                  <div class="me-2 text-danger">
+                    <ng-container *ngIf="accreditationForm.get('address')?.errors?.['required']">Address Required</ng-container>
+                    <ng-container *ngIf="accreditationForm.get('address')?.errors?.['minlength'] || accreditationForm.get('address')?.errors?.['maxlength']">Enter Valid Address</ng-container>
+                  </div>
+                </div>
+              </div> -->
+
+              <div class="col-sm-6 mb-3">
+                <span class="inputIcon">
+                  <input type="email" #emailId formControlName="email" class="form-control"  placeholder="Enter Email ID*" appEmail>
+                </span>
+
+                <div class="text-danger" *ngIf="accreditationForm.controls['email'].touched &&  accreditationForm.controls['email'].invalid">
+                  <div *ngIf="accreditationForm.controls['email'].errors && accreditationForm.controls['email'].errors['required']">
+                    Email is Required
+                  </div>
+                  <small *ngIf="accreditationForm.controls['email'].errors && accreditationForm.controls['email'].errors['email'] ">
+                    Invalid Email
+                  </small>
+                </div>
+              </div>
+              
+              <div class="col-sm-6 mb-3">
+                <span class="inputIcon">
+                 <input type="text" formControlName="mobile" class="form-control" #mobileNo placeholder="Enter Mobile Number*"  [minlength]="10" [maxlength]="10" appMobileNumber>
+                </span>
+
+                <div class="text-danger" *ngIf="accreditationForm.get('mobile')?.touched &&  accreditationForm.get('mobile')?.invalid">
+                  <div *ngIf="accreditationForm.get('mobile')?.touched && accreditationForm.get('mobile')?.errors?.['required']">
+                    Mobile Required
+                  </div>
+                  <small *ngIf="accreditationForm.get('mobile')?.errors && (accreditationForm.get('mobile')?.errors?.['minlength'] || accreditationForm.get('mobile')?.errors?.['maxlength'])">
+                    Invalid Mobile</small>
+                </div>
+
+              </div>
+
+              <!-- <div class="col-sm-6 mb-3">
+                <span class="inputIcon">
+                 <input type="text" formControlName="fatherName" class="form-control" placeholder="Enter Father's Name*" minlength="1" maxlength="255" Onlystring>
+                </span>
+
+                <div *ngIf="accreditationForm.get('fatherName')?.touched">
+                  <div class="me-2 text-danger">
+                    <ng-container *ngIf="accreditationForm.get('fatherName')?.errors?.['required']">Father's Name Required</ng-container>
+                    <ng-container *ngIf="accreditationForm.get('fatherName')?.errors?.['minlength'] || accreditationForm.get('fatherName')?.errors?.['maxlength']">Enter Valid Father's Name</ng-container>
+                    </div>
+                </div>
+
+              </div>
+
+              <div class="col-sm-6 mb-3">
+                <span class="inputIcon">
+                 <input type="text" formControlName="motherName" class="form-control" placeholder="Enter Mother's Name*" minlength="1" maxlength="255" Onlystring>
+                </span>
+                <div *ngIf="accreditationForm.get('motherName')?.touched">
+                  <div class="me-2 text-danger">
+                    <ng-container *ngIf="accreditationForm.get('motherName')?.errors?.['required']">Mother's Name Required</ng-container>
+                    <ng-container *ngIf="accreditationForm.get('motherName')?.errors?.['minlength'] || accreditationForm.get('motherName')?.errors?.['maxlength']">Enter Valid Mother's Name</ng-container>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-sm-6 mb-3">
+                <span class="inputIcon">
+                 <input type="text" formControlName="spouseName" class="form-control" placeholder="Enter Spouse Name" minlength="1" maxlength="255" Onlystring>
+                </span>
+
+                <div *ngIf="accreditationForm.get('spouseName')?.touched">
+                  <div class="me-2 text-danger">
+                    <ng-container *ngIf="accreditationForm.get('spouseName')?.errors?.['minlength'] || accreditationForm.get('spouseName')?.errors?.['maxlength']">Enter Valid Spouse Name</ng-container>
+                  </div>
+                </div>
+              </div> -->
+
+            </div>
+            <hr>
+            <div class="row mt-3">
+              <div class="col-12 mb-2">
+                <h3 class="blue-heading text-uppercase">Organisation Information</h3>
+              </div>
+
+              <div class="col-12 mb-3">
+                <h6 class="fw-bold text-dark mb-0">Are you registering for</h6>
+              </div>
+              <div class="col-md-6 col-12 mb-3">
+                <select class="form-select" formControlName="registering_for" (change)="onGameTypeChange()">
+                  <!-- <option *ngFor="let option of gamesList" [value]="option.value" [disabled]="option.disabled">
+                    {{ option.name }}
+                  </option> -->
+                  <option [value]="null" disabled>Select Khelo India Games*</option>
+                  <option *ngFor="let option of gamesList" [value]="option.id">
+                    {{ option.name }}
+                  </option>
+                </select>
+                <div *ngIf="accreditationForm.get('registering_for')?.touched && accreditationForm.get('registering_for')?.errors?.['required']">
+                  <div class="me-2 text-danger">Required</div>
+                </div>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <span class="inputIcon">
+
+                  <select #entityValRef (change)="onEntityChange(entityValRef.value)" formControlName="entity" class="form-select">
+                    <option [value]="null" disabled>Select Entity*</option>
+                    <ng-container *ngFor="let items of entityList">
+                      <option [value]="items.entityId">{{items.entityName}}</option>
+                    </ng-container>
+                  </select>
+                </span>
+                
+                <div *ngIf="accreditationForm.get('entity')?.touched">
+                  <div class="me-2 text-danger">
+                    <ng-container *ngIf="accreditationForm.get('entity')?.errors?.['required']">Entity Name Required</ng-container>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6 mb-3" *ngIf="rcList.length > 0">
+                <span class="inputIcon">
+
+                  <select formControlName="rdUserId" class="form-select">
+                    <option value="" selected>Select Regional Center*</option>
+                    <ng-container *ngFor="let rc of rcList">
+                      <option [value]="rc.mappingId">{{rc.mappingName}}</option>
+                    </ng-container>
+                  </select>
+                </span>
+                
+                <div *ngIf="accreditationForm.get('rdUserId')?.touched">
+                  <div class="me-2 text-danger">
+                    <ng-container *ngIf="accreditationForm.get('rdUserId')?.errors?.['required']">Reginol Center Required</ng-container>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 mb-3" *ngIf="entityStateList.length > 0">
+                <span class="inputIcon">
+
+                  <select formControlName="entity_state" class="form-select">
+                    <option value="" selected>Select State*</option>
+                    <ng-container *ngFor="let data of entityStateList">
+                      <option [value]="data.mappingId">{{data.mappingName}}</option>
+                    </ng-container>
+                  </select>
+                </span>
+                
+                <div *ngIf="accreditationForm.get('entity_state')?.touched">
+                  <div class="me-2 text-danger">
+                    <ng-container *ngIf="accreditationForm.get('entity_state')?.errors?.['required']">State Required</ng-container>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 mb-3" *ngIf="entityCityList.length > 0">
+                <span class="inputIcon">
+
+                  <select formControlName="entityCity" class="form-select">
+                    <option value="" selected>Select City*</option>
+                    <ng-container *ngFor="let data of entityCityList">
+                      <option [value]="data.mappingId">{{data.mappingName}}</option>
+                    </ng-container>
+                  </select>
+                </span>
+                
+                <div *ngIf="accreditationForm.get('entityCity')?.touched">
+                  <div class="me-2 text-danger">
+                    <ng-container *ngIf="accreditationForm.get('entityCity')?.errors?.['required']">City Required</ng-container>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 mb-3" *ngIf="entityDisciplineList.length > 0">
+                <span class="inputIcon">
+
+                  <select formControlName="entityDiscipline" class="form-select">
+                    <option value="" selected>Select Sport*</option>
+                    <ng-container *ngFor="let data of entityDisciplineList">
+                      <option [value]="data.mappingId">{{data.mappingName}}</option>
+                    </ng-container>
+                  </select>
+                </span>
+                
+                <div *ngIf="accreditationForm.get('entityDiscipline')?.touched">
+                  <div class="me-2 text-danger">
+                    <ng-container *ngIf="accreditationForm.get('entityDiscipline')?.errors?.['required']">Entity Discipline Required</ng-container>
+                  </div>
+                </div>
+              </div>
+
+              <!-- <div class="col-sm-6 mb-3">
+                <span class="inputIcon">
+                  <select formControlName="tShirtSize" class="form-select">
+                    <option selected="selected" value="" >Select Functional Area*</option>
+                    <option *ngFor="let shirt of trackShirtSize" [value]="shirt.value">{{shirt.text}}</option>
+                  </select>
+                </span>
+
+                <div *ngIf="accreditationForm.get('tShirtSize')?.touched && accreditationForm.get('tShirtSize')?.errors?.['required']">
+                  <div class="me-2 text-danger">T-Shirt Size Required</div>
+                </div>
+              </div> -->
+
+              <div class="col-12 mb-3" [ngClass]="rcList.length > 0 || entityStateList.length > 0 || entityCityList.length > 0 || entityDisciplineList.length > 0 ? 'col-md-6':' col-12 mb-3'">
+                <span class="inputIcon">
+                 <input type="text" formControlName="funcArea" class="form-control" placeholder="Enter Functional Area"  Onlystring>
+                </span>
+
+                <div *ngIf="accreditationForm.get('funcArea')?.touched">
+                  <div class="me-2 text-danger">
+                    <ng-container *ngIf="accreditationForm.get('funcArea')?.errors?.['required']">Organisation Name Required</ng-container>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-sm-6 mb-3">
+                <span class="inputIcon">
+                 <input type="text" formControlName="orgName" class="form-control" placeholder="Enter Organisation Name*"  Onlystring>
+                </span>
+
+                <div *ngIf="accreditationForm.get('orgName')?.touched">
+                  <div class="me-2 text-danger">
+                    <ng-container *ngIf="accreditationForm.get('orgName')?.errors?.['required']">Organisation Name Required</ng-container>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 mb-3" [ngClass]="accreditationForm.get('entity')?.value==3 ? 'col-sm-12 mb-3' : 'col-sm-6 mb-3' ">
+                <span class="inputIcon">
+                 <input type="text" formControlName="designation" class="form-control" placeholder="Enter Designation*" minlength="1" maxlength="255" Onlystring>
+                </span>
+
+                <div *ngIf="accreditationForm.get('designation')?.touched">
+                  <div class="me-2 text-danger">
+                    <ng-container *ngIf="accreditationForm.get('designation')?.errors?.['required']">Designation Required</ng-container>
+                    <ng-container *ngIf="accreditationForm.get('designation')?.errors?.['minlength'] || accreditationForm.get('designation')?.errors?.['maxlength']">Enter Valid Designation Name</ng-container>
+                  </div>
+                </div>
+              </div>
+<!-- 
+              <div class="col-sm-6 mb-3">
+                <div class="form-floating  position-relative ">
+                  <div class="inputFileUpload-wraper border rounded-1 p-2 d-flex flex-lg-row flex-column align-items-center justify-content-lg-between justify-content-md-center ">
+                      <div class="upload-button-text ">
+                        Select Document to Upload*
+                      </div>
+                      <div class="d-flex align-items-center ">
+                          <div class="inputfileLevel d-flex align-items-center position-relative ">
+                              <span class="text-uppercase uploadLevel ">Upload</span>
+                              <input  class="inputUpload" type="file" #documentFileInput
+                                  (change)="uploadDocument(documentFileInput.files, 'document')"
+                                  accept=".gif, .jpg, .jpeg, .png, .xls, .xlsx, .doc, .docx">
+                          </div>
+                          <a *ngIf="accreditationForm.get('document')?.value" class="ms-2 eyeIcon"  [href]="this.fileUrl + accreditationForm.get('document')?.value" target="_blank">
+                              <mat-icon>remove_red_eye</mat-icon>
+                          </a>
+                      </div>
+                  </div>
+                  <div *ngIf="accreditationForm.get('document')?.touched && accreditationForm.get('document')?.value==''">
+                    <div class="me-2 text-danger">Document Required</div>
+                  </div>
+                </div>
+              </div> -->
+
+              <!-- <div class="col-sm-6 mb-3">
+                <span class="inputIcon">
+                 <input type="email" formControlName="orgEmail" class="form-control" placeholder="Enter Organization Email ID*" minlength="5" maxlength="100" appEmail>
+                </span>
+
+                <div *ngIf="accreditationForm.get('orgEmail')?.touched">
+                  <div class="me-2 text-danger">
+                    
+                    <ng-container *ngIf="accreditationForm.get('orgEmail')?.errors?.['required']">Organization Email Required</ng-container>
+                    <ng-container *ngIf="accreditationForm.get('orgEmail')?.errors?.['minlength'] || accreditationForm.get('orgEmail')?.errors?.['maxlength']">Enter Valid Organization Email</ng-container>
+                  
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-sm-6 mb-3">
+                <span class="inputIcon">
+                 <input type="text" formControlName="orgPhone" minlength="10" maxlength="10" appMobileNumber class="form-control" placeholder="Enter Organization Phone Number*">
+                </span>
+                <div *ngIf="accreditationForm.get('orgPhone')?.touched">
+                  <div class="me-2 text-danger">
+                    <ng-container *ngIf="accreditationForm.get('orgPhone')?.errors?.['required']">Organization Phone Required</ng-container>
+                    <ng-container *ngIf="accreditationForm.get('orgPhone')?.errors?.['minlength'] || accreditationForm.get('orgPhone')?.errors?.['maxlength']">Enter Valid Organization Phone</ng-container>
+
+
+                  </div>
+                </div>
+              </div>
+
+             
+              <div class="col-sm-12 mb-3">
+                <span class="inputIcon">
+                 <input type="text" formControlName="orgAdress" class="form-control" placeholder="Enter Organization Address*" minlength="1" maxlength="255" appAlphanumericSpecial>
+                </span>
+
+                <div *ngIf="accreditationForm.get('orgAdress')?.touched">
+                  <div class="me-2 text-danger">
+                    <ng-container *ngIf="accreditationForm.get('orgAdress')?.errors?.['required']">Organization Address Required</ng-container>
+                    <ng-container *ngIf="accreditationForm.get('orgAdress')?.errors?.['minlength'] || accreditationForm.get('orgAdress')?.errors?.['maxlength']">Enter Valid Organization Address</ng-container>
+                  </div>
+                </div>
+              </div> -->
+              <div class=" col-12 mb-3">
+                <div class="form-check me-3">
+                  <input class="form-check-input" id="check-box" formControlName="termsAndConditions" type="checkbox" value="" id="flexCheckChecked" >
+                  <label class="form-check-label" >
+                  <!-- <label class="form-check-label" for="flexCheckChecked"> -->
+                    I hereby warrant that all information provided above is true and correct, to the best of my knowledge.
+                  </label>
+                </div>
+
+                <div *ngIf="accreditationForm.get('termsAndConditions')?.touched && accreditationForm.get('termsAndConditions')?.value==false">
+                  <div class="me-2 text-danger">Plese Accept Terms and Conditions.</div>
+                </div>
+    
+              </div>
+              <div class="row align-items-center justify-content-center">
+                <!-- <div class="col-md-auto col-12 mb-3">
+                  <a href="#" class="text-primary">Clear Form</a>
+                </div> -->
+                <div class=" col-12 mb-3">
+      
+
+                  <!-- <button type="submit" class="btn btn-blue w-100 " (click)="resetForm()">CHECK</button> -->
+
+                  <ng-container *ngIf="accreditationForm?.get('termsAndConditions')?.value != true">
+                    <button type="submit" class="btn btn-blue w-100 " disabled>SUBMIT</button>
+
+                </ng-container>
+                <ng-container *ngIf="accreditationForm?.get('termsAndConditions')?.value == true">
+               
+                <button type="submit" (click)="verifyOtp()" class="btn btn-blue w-100" >SUBMIT</button>
+                
+            </ng-container>
+                </div>
+              </div>
+                
+                  
+            </div>
+          </form>
+      </div>
+  </div>
+</div>
+
+<app-loader *ngIf="mainLoader || entityLoader || rcListLoader"></app-loader>

@@ -1,0 +1,195 @@
+<div class="academySignup">
+  <div class="container">
+    <div class="card border-0">
+      <div class="text-center mb-3 mb-md-4">
+        <h1 class="mb-lg-3">Competition Manager</h1>
+        <h5>Welcome ! Please register to your account.</h5>
+      </div>
+      <form [formGroup]="competitionForm" autocomplete="off">
+      <div class="row justify-content-center align-items-center   mb-3">
+        <div class="col-auto">
+          <div class="profile-image-competetion-registration">
+            <ng-container *ngIf="!hideProfileUpload; else hideProfile">
+              <i (click)="fileInput.click()">
+                <ng-container *ngIf="profilePicUrl; else demoProfilePic">
+                  <img [src]="profilePicUrl" class="img-fluid" alt="profile photo">
+                </ng-container>
+                <ng-template #demoProfilePic >
+                  <img src="../../assets/images/placeholderProfile.png" class="img-fluid" alt="">
+                </ng-template>
+                <input type="file" class="form-control" #fileInput [hidden]="true"  (change)="uploadFile(fileInput.files)" accept=".png, .jpg, .jpeg">
+
+              </i>
+              <i class="fa-solid fa-plus profile-plus" (click)="fileInput.click()" >
+                <!-- <input type="file" class="form-control" #fileInput [hidden]="true" (change)="uploadFile(fileInput.files)" accept=".png, .jpg, .jpeg"> -->
+              </i> 
+            </ng-container>
+            <ng-template #hideProfile>
+              <img [src]="profilePicUrl" class="img-fluid" alt="profile photo">
+            </ng-template>    
+          </div>
+          <div *ngIf="competitionForm.get('img_path')?.touched && competitionForm.get('img_path')?.value==''">
+            <div class="me-2 text-danger">Image Required</div>
+          </div>
+        </div>
+      </div>
+      
+        <div class="row mt-3">
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <input type="text" class="form-control" formControlName="name" placeholder="Display Name" Onlystring/>
+            </span>
+            <div *ngIf="competitionForm.get('name')?.touched && competitionForm.get('name')?.errors?.['required']">
+              <div class="me-2 text-danger">Name Required</div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+            <select class="form-select" formControlName="sport_id">
+              <option  value="" selected="selected" >Select Sports</option>
+              <option *ngFor="let sport of sportMasterList" [value]="sport.sport_detail_id">{{sport.sport_display_name}}</option>
+            </select>
+            </span>
+            <div *ngIf="competitionForm.get('sport_id')?.touched && competitionForm.get('sport_id')?.errors?.['required']">
+              <div class="me-2 text-danger">Sport Required</div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <input type="text" #mobile class="form-control" formControlName="mobile" (change)="checkValidCredential(mobile.value,'1')" [maxlength]="10"  placeholder="Enter Mobile Number" appMobileNumber />
+            </span>
+            <!-- <div *ngIf="competitionForm.get('mobile')?.touched && competitionForm.get('mobile')?.errors?.['required']">
+              <div class="me-2 text-danger">Mobile Required</div>
+            </div> -->
+            <div *ngIf="competitionForm.get('mobile')?.touched &&  competitionForm.get('mobile')?.invalid" class="text-danger">
+              <div *ngIf="competitionForm.get('mobile')?.errors && competitionForm.get('mobile')?.errors?.['required']">
+                  Mobile is Required
+              </div>
+              <small *ngIf="competitionForm.get('mobile')?.errors && competitionForm.get('mobile')?.errors?.['pattern']">
+                Invalid Mobile</small>
+            </div>
+          </div>
+          
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <input type="email" #email name="email" class="form-control" formControlName="email" (change)="checkValidCredential(email.value,'2')" placeholder="Enter Email ID" appEmail/>
+            </span>
+            <div *ngIf="competitionForm.controls['email'].touched &&  competitionForm.controls['email'].invalid" class="text-danger">
+              <div *ngIf="competitionForm.controls['email'].errors && competitionForm.controls['email'].errors['required']">
+                  Email is Required
+              </div>
+              <small *ngIf="competitionForm.controls['email'].errors && competitionForm.controls['email'].errors['email']">
+                Invalid Email</small>
+            </div>
+          </div>
+
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <input type="text" name="city" class="form-control" formControlName="city_name" placeholder="Enter City"/>
+            </span>
+            <div *ngIf="competitionForm.get('city_name')?.touched && competitionForm.get('city_name')?.errors?.['required']">
+              <div class="me-2 text-danger">City Required</div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <select name="" id="" class="form-select" formControlName="gender">
+                <option value="" selected="selected">Select Gender</option>
+                <option value="M">MALE</option>
+                <option value="F">FEMALE</option>
+              </select>
+            </span>
+            <div *ngIf="competitionForm.get('gender')?.touched && competitionForm.get('gender')?.errors?.['required']">
+              <div class="me-2 text-danger">Gender Required</div>
+            </div>
+          </div>
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <input
+              type="text"
+              name="email"
+              class="form-control" formControlName="comm_address"
+              placeholder="Enter Communication Address"
+            />
+            </span>
+            <div *ngIf="competitionForm.get('comm_address')?.touched && competitionForm.get('comm_address')?.errors?.['required']">
+              <div class="me-2 text-danger">Communication Address Required</div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <input
+              type="text" #userName
+              class="form-control" formControlName="user_name"
+              placeholder="UserName"
+              (change)="checkUserName(userName.value,'3')"
+            />
+            </span>
+            <div *ngIf="competitionForm.get('user_name')?.touched && competitionForm.get('user_name')?.errors?.['required']">
+              <div class="me-2 text-danger">UserName Required</div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 mb-3">
+            <!-- <span class="inputIcon">
+              <input
+              type="text"
+              name="email"
+              class="form-control" 
+              placeholder="Password"
+            />
+            <i class="fa-solid fa-eye"></i> 
+            </span> -->
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Password</mat-label>
+              <input matInput [type]="hide ? 'password' : 'text'"  formControlName="password">
+              <button mat-icon-button matSuffix (click)="hide = !hide" [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide">
+                <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+              </button>
+            </mat-form-field>
+            <div *ngIf="competitionForm.controls['password'].touched &&  competitionForm.controls['password'].invalid" class="text-danger">
+              <div *ngIf="competitionForm.controls['password'].errors && competitionForm.controls['password'].errors['required']">
+                  Password is Required
+              </div>
+              <small *ngIf="competitionForm.controls['password'].errors && competitionForm.controls['password'].errors['pattern']">
+                Minimum eight characters, at least one uppercase letter, one lowercase letter, 
+                  one number and one special character</small>
+            </div>
+          </div>
+
+          <div class="col-sm-6 mb-3">
+            <!-- <span class="inputIcon">
+              <input
+              type="text"
+              name="email"
+              class="form-control" formControlName="password"
+              placeholder="Confirm Password"
+            />
+            <i class="fa-solid fa-eye"></i> 
+            </span> -->
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Confirm Password</mat-label>
+              <input matInput [type]="hide1 ? 'password' : 'text'" formControlName="confirmPass" >
+              <button mat-icon-button matSuffix (click)="hide1 = !hide1" [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide1">
+                <mat-icon>{{hide1 ? 'visibility_off' : 'visibility'}}</mat-icon>
+              </button>
+            </mat-form-field>
+
+            <div class="text-danger" *ngIf="(competitionForm.controls['confirmPass'].value)!=(competitionForm.controls['password'].value)">
+              Confirm Password and New Password Must Be Same
+            </div>
+          </div>         
+
+          <div class="col-sm-12 mb-3">
+            <button type="submit" class="btn btn-blue w-100 " (click)="saveBtn()">VERIFY OTP</button>
+          </div>
+        </div>
+      </form>
+    </div>
+</div>
+
+<app-loader *ngIf="mainLoader"></app-loader>

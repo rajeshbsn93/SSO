@@ -1,0 +1,123 @@
+.athleteSignin {
+  padding: 114px 0 68px;
+  background: url(../../../assets/images/login-bg.jpg) no-repeat center;
+  background-size: cover;
+  color: #707070;
+
+  .profile-image-competition-registration {
+    height: 100px;
+    width: 100px;
+    border: 1px solid #cfcfcf;
+    border-radius: 50%;
+    position: relative;
+    cursor: pointer;
+
+    img {
+      height: 100px;
+      width: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .profile-plus {
+      position: absolute;
+      bottom: 0;
+      right: 12%;
+      font-size: 12px;
+      height: 18px;
+      width: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background-color: #1f60ab !important;
+      color: #ffffff;
+    }
+  }
+
+  h1 {
+    color: #707070;
+    font-size: 31px;
+    font-weight: 600;
+    font-family: "lato", sans-serif;
+  }
+
+  .card {
+    padding: 60px 112px;
+    box-shadow: 0 3px 25px #00000021;
+    border-radius: 15px;
+    max-width: 912px;
+    margin: 0 auto;
+  }
+
+  .form-control {
+    border-color: #ececec;
+    height: 50px;
+    outline: none;
+    box-shadow: none;
+
+    &::placeholder {
+      color: #d5d5d5;
+    }
+  }
+
+  ::ng-deep mat-select {
+    font-size: 14px;
+  }
+}
+
+::ng-deep{
+  .mat-form-field,.mat-select,.mat-option{font-family: 'Lato',sans-serif;}
+}
+
+/*******sweetAlert Custom Css for Generate NSRS Id********/
+::ng-deep .htmlcontainer-athletesignin {
+  margin: 0;
+  text-align: left;
+
+  h3 {
+    font-size: 16px;
+    background: #1f60ab;
+    color: #fff;
+    border-radius: 5px 5px 0 0;
+    padding: 12px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+
+  p {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    padding: 0 12px;
+  }
+
+  table {
+    width: 100%;
+    font-size: 14px;
+    border-collapse: collapse;
+
+    tr td {
+      padding: 8px;
+      width: 50%;
+    }
+  }
+}
+
+@media(max-width:767.8px){
+  .athleteSignin { 
+    .card {
+      padding: 20px;
+    }
+  }
+}
+@media(max-width:480px){
+  .athleteSignin{
+    h1 {
+      font-size: 25px;
+    }
+    h5 {
+      font-size: 18px;
+    }
+  }
+  
+}

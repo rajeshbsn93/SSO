@@ -1,0 +1,223 @@
+/* You can add global styles to this file, and also import other style files */
+
+/* Importing Bootstrap SCSS file. */
+// @import "~bootstrap/scss/bootstrap";
+
+@font-face {
+  font-family: "Conv_Antonio-Regular";
+  src: url("../src/assets/fonts/Antonio-Regular.eot");
+  src: local("☺"),
+    url("../src/assets/fonts/Antonio-Regular.woff") format("woff"),
+    url("../src/assets/fonts/Antonio-Regular.ttf") format("truetype"),
+    url("../src/assets/fonts/Antonio-Regular.svg") format("svg");
+  font-weight: normal;
+  font-style: normal;
+}
+
+body, .mat-raised-button {
+  font-family: "Lato", sans-serif;
+}
+
+.btn-blue, .swal2-styled.swal2-confirm {
+  background-color: #1f60ab !important;
+  color: #fff !important;
+  font-weight: bold;
+  padding: 10px;
+  
+  &:focus-visible {
+    outline: 0;
+    box-shadow: none;
+    color: #fff;
+    border-color: #1f60ab;
+    background-color: #114581;
+  }
+}
+
+.btn.btn-blue:hover, .btn.btn-blue:focus-visible, .swal2-styled.swal2-confirm:focus {
+  color: #fff ;
+  border-color: #1f60ab;
+  background-color: #114581 !important;
+  -webkit-box-shadow: none;
+  -moz-box-shadow: none;
+  box-shadow: none;
+}
+
+.border-blue {
+  border-color: #1F60AB !important;
+}
+
+.bg-blue {
+  background-color: #1F60AB;
+}
+
+.text-blue {
+  color: #1F60AB;
+}
+
+.btn-lightblue {
+  background-color: #1f60ab;
+  font-size: 11px;
+  color: #fff;
+  border-color: #1f60ab;
+  padding: 7px 30px;
+  border-radius: 3px;
+  font-weight: bold;
+}
+
+.btn.btn-lightblue:hover,
+.btn.btn-lightblue:focus {
+  background-color: #205899;
+  color: #fff;
+  border-color: #1f60ab;
+}
+
+.inputIcon .hideShoePwd {
+  position: absolute;
+  right: 12px;
+  top: 14px;
+
+  i {
+    position: static !important;
+    cursor: pointer;
+    color: #000 !important;
+  }
+}
+
+.signup {
+  background-color: #fcfcfc;
+  padding: 100px 0;
+
+  .item {
+    margin-top: 30px;
+    display: flex;
+
+    .card {
+      padding: 40px;
+      border: 0;
+      box-shadow: 0 3px 16px #0000000a;
+      border-radius: 11px;
+      width: 100%;
+      text-decoration: none;
+      color: #000;
+      transition: .5s;
+
+      .iconimg {
+        width: 104px;
+        height: 104px;
+        background-color: #f5faff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0 auto;
+        border-radius: 50%;
+        transition: .5s;
+      }
+
+      h3 {
+        font-size: 16px;
+        font-weight: bold;
+        letter-spacing: 0.94px;
+        margin-top: 20px;
+      }
+      &:hover{
+        box-shadow: 0 10px 16px rgba(0, 0, 0, 0.14);
+        .iconimg{
+          background-color: #e9f4ff;
+        }
+      }
+    }
+  }
+}
+
+.midtitle h2 {
+  position: relative;
+  font-size: 40px;
+  color: #000;
+  padding-bottom: 20px;
+  font-weight: 400;
+
+  &::after {
+    position: absolute;
+    content: "";
+    bottom: 0;
+    width: 77px;
+    background-color: #000080;
+    height: 3px;
+    margin: 0 auto;
+    left: 0;
+    right: 0;
+  }
+  span {
+    font-size: 18px;
+    color: #f36e21;
+    font-weight: bold;
+    margin-bottom: 5px;
+    font-family: "lato", sans-serif;
+  }
+}
+
+h1,
+h2 {
+  font-family: "Conv_Antonio-Regular", sans-serif;
+}
+
+.mat-form-field-wrapper {
+  padding-bottom: 0;
+  border: 1px solid #e9ecef;
+  border-radius: 4px;
+}
+
+.mat-form-field-underline {
+  display: none;
+}
+
+div .mat-form-field-appearance-fill .mat-form-field-flex {
+  padding-top: 5px;
+}
+
+.mat-form-field-appearance-fill .mat-form-field-flex {
+  background-color: #fff;
+}
+
+mat-form-field input[readonly] {
+  background-color: transparent;
+}
+
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
+
+.form-control.is-invalid, .was-validated .form-control:invalid {
+  background-image: none;
+}
+
+::ng-deep .mat-form-field .mat-select-value-text .mat-form-field-infix { 
+  font-family: 'Lato';
+}
+
+
+::ng-deep .mat-form-field-appearance-fill .mat-form-field-infix .mat-select{
+  font-family: 'Lato';
+}
+
+::ng-deep .mat-form-field{
+  font-family: 'Lato';
+}
+
+::ng-deep .mat-form-field .mat-select-value-text .mat-form-field-infix { 
+  font-family: 'Lato';
+}
+
+
+::ng-deep .mat-form-field-appearance-fill .mat-form-field-infix .mat-select{
+  font-family: 'Lato';
+}
+
+::ng-deep .mat-option{
+  font-family: 'Lato' !important;
+}
+
+.dropdown-item{
+  cursor: pointer;
+}

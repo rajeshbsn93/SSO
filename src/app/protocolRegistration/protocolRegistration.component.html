@@ -1,0 +1,719 @@
+<div class="academySignup">
+  <div class="container">
+    <div class="card border-0">
+      <div class="text-center mb-3 mb-md-4">
+        <h1 class="mb-lg-3">Protocol-Dignitaries</h1>
+        <h5>Welcome ! Please register to your account.</h5>
+      </div>
+      <!-- <form [formGroup]="protocolForm"> -->
+      <form [formGroup]="protocolForm" (submit)="verifyMobileEmail()">
+        <div class="row justify-content-center align-items-center   mb-3">
+          <div class="col-auto">
+            <div class="profile-image-competetion-registration">
+              <i (click)="fileInput.click()">
+                <ng-container *ngIf="profilePicUrl; else demoProfilePic">
+                  <img [src]="profilePicUrl" class="img-fluid" alt="profile photo">
+                </ng-container>
+                <!-- <img src="assets/images/login-bg.jpg" class="img-fluid" alt="profile photo"> -->
+
+                <ng-template #demoProfilePic>
+                  <img src="assets/images/placeholderProfile.png" class="img-fluid" alt="">
+                </ng-template>
+              </i>
+
+              <i class="fa-solid fa-plus profile-plus">
+                <input type="file" class="form-control" #fileInput [hidden]="true"
+                  (change)="uploadDocument(fileInput.files, 'profile')" accept=".png, .jpg, .jpeg">
+              </i>
+
+            </div>
+
+            <div *ngIf="protocolForm.get('imgPath')?.touched && protocolForm.get('imgPath')?.value==''">
+              <div class="me-2 text-danger">Image Required</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mt-3">
+          <div class="col-12 mb-2">
+            <h3 class="blue-heading text-uppercase">Personal Information</h3>
+          </div>
+
+
+          <div class="col-md-6 col-12 mb-3 ">
+            <!-- <label class="protocolLabels">T-Shirt Size</label> -->
+            <select class="form-select" formControlName="entity_type"
+              [attr.disabled]="isEntityDisabled == true ? true :null">
+              <option value="" selected="selected">Entity Type<span>*</span></option>
+              <option *ngFor="let entity of entityList" [value]="entity.entityId">{{entity.entityName}}</option>
+            </select>
+
+            <div *ngIf="protocolForm.get('entity_type')?.touched">
+              <div class="me-2 text-danger">
+                <ng-container *ngIf="protocolForm.get('entity_type')?.errors?.['required']">Entity Type is
+                  required</ng-container>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <select class="form-select" formControlName="staff">
+                <option value="" selected disabled hidden>Select Staff Type</option>
+                <option value="Knowledge Partner">Knowledge Partner</option>
+                <option value="LOC">LOC</option>
+                <option value="Nodal Officer">Nodal Officer</option>
+                <option value="OC">OC</option>
+                <option value="VIP">VIP</option>
+                <option value="VVIP">VVIP</option>
+              </select>
+            </span>
+
+
+            <div *ngIf="protocolForm.get('staff')?.touched && protocolForm.get('staff')?.errors?.['required'] ">
+              <div class="me-2 text-danger">Please select staff</div>
+            </div>
+
+          </div>
+          <div class="col-sm-12 col-12 mb-3">
+
+            <span class="inputIcon">
+              <input type="text" class="form-control" placeholder="Enter Full Name*" formControlName="full_name"
+                minlength="1" maxlength="255" Onlystring />
+            </span>
+
+            <div *ngIf="protocolForm.get('full_name')?.touched">
+              <div class="me-2 text-danger">
+
+                <ng-container *ngIf="protocolForm.get('full_name')?.errors?.['required']">Full name is
+                  required</ng-container>
+
+                <ng-container
+                  *ngIf="protocolForm.get('full_name')?.errors?.['minlength'] || protocolForm.get('full_name')?.errors?.['maxlength']">Enter
+                  valid name</ng-container>
+              </div>
+            </div>
+
+
+          </div>
+          <!-- <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <input type="text" class="form-control" placeholder="Enter Preferred Name on Accreditation*" formControlName="preferedName" minlength="1" maxlength="255" Onlystring/>
+            </span>
+            
+
+            
+            <div *ngIf="protocolForm.get('preferedName')?.touched">
+
+              <div class="me-2 text-danger">
+                
+               <ng-container *ngIf="protocolForm.get('preferedName')?.errors?.['required']">Preferred name  is required</ng-container>
+              
+               <ng-container *ngIf="protocolForm.get('preferedName')?.errors?.['minlength'] || protocolForm.get('preferedName')?.errors?.['maxlength']">Enter valid preferred name </ng-container>
+              </div>
+            </div>
+            
+          </div> -->
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <mat-form-field appearance="fill" class="w-100" (click)="datePicker.open()" (keypress)="false"
+                [floatLabel]="'never'">
+                <!-- <mat-label>Date of Birth</mat-label> -->
+                <input style="color: #212529;" matInput [matDatepicker]="datePicker" formControlName="dob"
+                  placeholder="Date of Birth">
+                <mat-datepicker-toggle matSuffix [for]="datePicker"></mat-datepicker-toggle>
+                <mat-datepicker #datePicker></mat-datepicker>
+              </mat-form-field>
+            </span>
+            <div *ngIf="protocolForm.get('dob')?.touched">
+              <div class="me-2 text-danger">
+
+                <ng-container *ngIf="protocolForm.get('dob')?.errors?.['required']">Date of Birth is
+                  required</ng-container>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <input type="text" class="form-control" placeholder="Enter Designation*" formControlName="designation"
+                minlength="1" maxlength="255" Onlystring />
+            </span>
+
+
+            <div *ngIf="protocolForm.get('designation')?.touched">
+
+              <div class="me-2 text-danger">
+
+                <ng-container *ngIf="protocolForm.get('designation')?.errors?.['required']">Designation is
+                  required</ng-container>
+
+                <ng-container
+                  *ngIf="protocolForm.get('designation')?.errors?.['minlength'] || protocolForm.get('designation')?.errors?.['maxlength']">Enter
+                  valid designation</ng-container>
+              </div>
+            </div>
+          </div> -->
+
+
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <select class="form-select" formControlName="gender">
+                <!-- <select  class="form-select" > -->
+                <option value="" selected="selected">Select Gender</option>
+                <option value="M">Male</option>
+                <option value="F">Female</option>
+              </select>
+            </span>
+
+            <div *ngIf="protocolForm.get('gender')?.touched">
+
+              <div class="me-2 text-danger">
+
+                <ng-container *ngIf="protocolForm.get('gender')?.errors?.['required']">Gender is required</ng-container>
+
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-12 mb-3">
+            <span class="inputIcon">
+              <input type="text" class="form-control" placeholder="Enter Email Id*" formControlName="email"
+                minlength="5" maxlength="100" appEmail>
+            </span>
+
+            <div *ngIf="protocolForm.get('email')?.touched">
+
+              <div class="me-2 text-danger">
+
+                <ng-container *ngIf="protocolForm.get('email')?.errors?.['required']">Email is required</ng-container>
+
+                <ng-container
+                  *ngIf="protocolForm.get('email')?.errors?.['minlength'] || protocolForm.get('email')?.errors?.['maxlength']">Enter
+                  valid Email </ng-container>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-12 mb-3">
+            <span class="inputIcon">
+              <input type="text" class="form-control" placeholder="Enter Phone Number*" formControlName="mobile"
+                minlength="10" maxlength="10" appMobileNumber>
+            </span>
+
+            <div *ngIf="protocolForm.get('mobile')?.touched">
+
+              <div class="me-2 text-danger">
+
+                <ng-container *ngIf="protocolForm.get('mobile')?.errors?.['required']">Phone number is
+                  required</ng-container>
+
+                <ng-container
+                  *ngIf="protocolForm.get('mobile')?.errors?.['minlength'] || protocolForm.get('mobile')?.errors?.['maxlength']">Enter
+                  valid phone number </ng-container>
+              </div>
+            </div>
+          </div>
+
+          <!-- <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <input type="text" class="form-control"  placeholder="Enter Father's Name*" formControlName="fatherName" minlength="1" maxlength="255" Onlystring>
+            </span>
+
+            
+            <div *ngIf="protocolForm.get('fatherName')?.touched">
+
+              <div class="me-2 text-danger">
+                
+               <ng-container *ngIf="protocolForm.get('fatherName')?.errors?.['required']">Father name is required</ng-container>
+              
+               <ng-container *ngIf="protocolForm.get('fatherName')?.errors?.['minlength'] || protocolForm.get('fatherName')?.errors?.['maxlength']">Enter valid father name </ng-container>
+              </div>
+            </div>
+          </div> -->
+
+          <!-- <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <input type="text" class="form-control"  placeholder="Enter Mother's Name*" formControlName="motherName" minlength="1" maxlength="255" Onlystring>
+            </span>
+
+            <div *ngIf="protocolForm.get('motherName')?.touched">
+
+              <div class="me-2 text-danger">
+                
+               <ng-container *ngIf="protocolForm.get('motherName')?.errors?.['required']">Mother name is required</ng-container>
+              
+               <ng-container *ngIf="protocolForm.get('motherName')?.errors?.['minlength'] || protocolForm.get('motherName')?.errors?.['maxlength']">Enter valid mother name </ng-container>
+              </div>
+            </div>
+          </div> -->
+
+          <!-- <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <input type="text" class="form-control"  placeholder="Enter Spouse Name" formControlName="spouseName" minlength="1" maxlength="255" Onlystring>
+            </span>
+            <div *ngIf="protocolForm.get('spouseName')?.touched">
+
+              <div class="me-2 text-danger">
+                              
+               <ng-container *ngIf="protocolForm.get('spouseName')?.errors?.['minlength'] || protocolForm.get('spouseName')?.errors?.['maxlength']">Enter valid spouse name </ng-container>
+              </div>
+            </div>
+          </div> -->
+          <!-- <div class="col-md-6 col-12 mb-3">
+            <div class="form-floating  position-relative ">
+              <div
+                class="inputFileUpload-wraper border rounded-1 p-2 d-flex flex-lg-row flex-column align-items-center justify-content-lg-between justify-content-md-center ">
+                <div class="upload-button-text ">
+                  Aadhar, Passport etc.*
+                </div>
+                <div class="d-flex align-items-center">
+                  <div class="inputfileLevel d-flex align-items-center position-relative ">
+                    <span class="text-uppercase uploadLevel ">Upload</span>
+                    <input type="file" class="inputUpload" #docimage
+                      accept=".gif, .jpg, .jpeg, .png"   (change)="uploadDocument(docimage.files, 'pass')">
+                  </div>
+                
+
+                  <a class="ms-2 eyeIcon" [href]="basePath + getFormValue('org_img')" target="_blank" *ngIf="getFormValue('org_img') != '' &&  getFormValue('org_img') != null">
+                    <mat-icon>remove_red_eye</mat-icon>
+                </a>
+                </div>
+              </div>
+            </div>
+          </div> -->
+
+
+
+
+
+
+          <!-- <hr>
+          <div class="col-12 my-2">
+            <h3 class="blue-heading text-uppercase">Contact Information</h3>
+          </div> -->
+          <hr>
+          <div class="col-12 my-2">
+            <h3 class="blue-heading text-uppercase">Organization Information</h3>
+          </div>
+
+          <!-- <div class="col-md-6 col-12 mb-3">
+            <span class="inputIcon">
+              <input type="text" class="form-control" placeholder="Enter Email Id*" formControlName="email"
+                minlength="5" maxlength="100" appEmail>
+            </span>
+
+            <div *ngIf="protocolForm.get('email')?.touched">
+
+              <div class="me-2 text-danger">
+
+                <ng-container *ngIf="protocolForm.get('email')?.errors?.['required']">Email is required</ng-container>
+
+                <ng-container
+                  *ngIf="protocolForm.get('email')?.errors?.['minlength'] || protocolForm.get('email')?.errors?.['maxlength']">Enter
+                  valid Email </ng-container>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-12 mb-3">
+            <span class="inputIcon">
+              <input type="text" class="form-control" placeholder="Enter Phone Number*" formControlName="mobile"
+                minlength="10" maxlength="10" appMobileNumber>
+            </span>
+
+            <div *ngIf="protocolForm.get('mobile')?.touched">
+
+              <div class="me-2 text-danger">
+
+                <ng-container *ngIf="protocolForm.get('mobile')?.errors?.['required']">Phone number is
+                  required</ng-container>
+
+                <ng-container
+                  *ngIf="protocolForm.get('mobile')?.errors?.['minlength'] || protocolForm.get('mobile')?.errors?.['maxlength']">Enter
+                  valid phone number </ng-container>
+              </div>
+            </div>
+          </div> -->
+
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <input type="text" class="form-control" placeholder="Enter Organization Name*" formControlName="orgName"
+                minlength="1" maxlength="255" appAlphanumericSpecial>
+            </span>
+
+            <div *ngIf="protocolForm.get('orgName')?.touched">
+              <div class="me-2 text-danger">
+                <ng-container *ngIf="protocolForm.get('orgName')?.errors?.['required']">Organization Name is
+                  required</ng-container>
+                <ng-container
+                  *ngIf="protocolForm.get('orgName')?.errors?.['minlength'] || protocolForm.get('orgName')?.errors?.['maxlength']">Enter
+                  valid Organization</ng-container>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <input type="text" class="form-control" placeholder="Enter Designation*" formControlName="designation"
+                minlength="1" maxlength="255" Onlystring />
+            </span>
+
+
+            <div *ngIf="protocolForm.get('designation')?.touched">
+
+              <div class="me-2 text-danger">
+
+                <ng-container *ngIf="protocolForm.get('designation')?.errors?.['required']">Designation is
+                  required</ng-container>
+
+                <ng-container
+                  *ngIf="protocolForm.get('designation')?.errors?.['minlength'] || protocolForm.get('designation')?.errors?.['maxlength']">Enter
+                  valid designation</ng-container>
+              </div>
+            </div>
+          </div>
+
+          <!-- <hr>
+          <div class="col-12 my-2">
+            <h3 class="blue-heading text-uppercase">organization Information</h3>
+          </div>
+
+          <div class="col-md-6 col-12 mb-3">
+            <span class="inputIcon">
+              <input type="text" class="form-control" placeholder="Enter Institute Email ID" formControlName="int_email"
+                minlength="5" maxlength="100" appEmail>
+            </span>
+            <div *ngIf="protocolForm.get('int_email')?.touched">
+              <div class="me-2 text-danger">
+                <ng-container *ngIf="protocolForm.get('int_email')?.errors?.['required']">Institute email is
+                  required</ng-container>
+                <ng-container
+                  *ngIf="protocolForm.get('int_email')?.errors?.['minlength'] || protocolForm.get('int_email')?.errors?.['maxlength']">Enter
+                  valid institute email</ng-container>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-12 mb-3">
+            <span class="inputIcon">
+              <input type="text" class="form-control" placeholder="Enter Institute Phone Number"
+                formControlName="int_mobile" minlength="10" maxlength="10" appMobileNumber>
+            </span>
+            <div *ngIf="protocolForm.get('int_mobile')?.touched">
+              <div class="me-2 text-danger">
+                <ng-container *ngIf="protocolForm.get('int_mobile')?.errors?.['required']">Institute mobile is
+                  required</ng-container>
+                <ng-container
+                  *ngIf="protocolForm.get('int_mobile')?.errors?.['minlength'] || protocolForm.get('int_mobile')?.errors?.['maxlength']">Enter
+                  valid institute mobile</ng-container>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-12 mb-3">
+            <span class="inputIcon">
+              <input type="text" class="form-control" placeholder="Enter Institute Address"
+                formControlName="int_address" minlength="1" maxlength="255" appAlphanumericSpecial>
+            </span>
+            <div *ngIf="protocolForm.get('int_address')?.touched">
+              <div class="me-2 text-danger">
+                <ng-container *ngIf="protocolForm.get('int_address')?.errors?.['required']">Institute address is
+                  required</ng-container>
+                <ng-container
+                  *ngIf="protocolForm.get('int_address')?.errors?.['minlength'] || protocolForm.get('int_address')?.errors?.['maxlength']">Enter
+                  valid institute address</ng-container>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-12 mb-3">
+            <span class="inputIcon">
+              <input type="text" class="form-control" placeholder="Enter Responsible Organization"
+                formControlName="resp_organization" minlength="1" maxlength="255" Onlystring>
+            </span>
+
+            <div *ngIf="protocolForm.get('resp_organization')?.touched">
+              <div class="me-2 text-danger">
+                <ng-container *ngIf="protocolForm.get('resp_organization')?.errors?.['required']">Responsible
+                  organization is required</ng-container>
+                <ng-container
+                  *ngIf="protocolForm.get('resp_organization')?.errors?.['minlength'] || protocolForm.get('resp_organization')?.errors?.['maxlength']">Enter
+                  valid responsible organization</ng-container>
+              </div>
+            </div>
+          </div> -->
+
+
+
+        </div>
+        <!-- 
+        <div class="row">
+          <hr>
+          <div class="col-12 mb-2">
+            <h3 class="blue-heading text-uppercase">Sizes(Track Suit/T-shirt)</h3>
+          </div>
+
+
+
+          <div class="col-md-6 col-12 mb-3">
+            <select class="form-select" formControlName="tShirt_required" (change)="getSizeList('tShirt_required')">
+              <option value="" selected="selected">Is T-Shirt Required?*</option>
+              <option value="1">Yes</option>
+              <option value="0">No</option>
+            </select>
+
+
+            <div *ngIf="protocolForm.get('tShirt_required')?.touched">
+              <div class="me-2 text-danger">
+                <ng-container *ngIf="protocolForm.get('tShirt_required')?.errors?.['required']">T-shirt is
+                  required</ng-container>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-12 mb-3 ">
+            <select class="form-select" formControlName="tShirt_size"
+              [attr.disabled]="getFormValue('tShirt_required') != '1' ? true : null">
+              <option value="" selected="selected">T-Shirt Size<span
+                  *ngIf="getFormValue('tShirt_required') == '1'">*</span></option>
+              <option *ngFor="let size of shirtSizelist" [value]="size.value">{{size.text}}</option>
+            </select>
+
+            <div *ngIf="protocolForm.get('tShirt_size')?.touched">
+              <div class="me-2 text-danger">
+                <ng-container *ngIf="protocolForm.get('tShirt_size')?.errors?.['required']">T-shirt size is
+                  required</ng-container>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-12 mb-3">
+            <select name="" id="" class="form-select" formControlName="tTracksuit_required"
+              (change)="getSizeList('tTracksuit_required')">
+              <option value="" selected="selected">IS TRACK SUIT REQUIRED?*</option>
+              <option value="1">Yes</option>
+              <option value="0">No</option>
+            </select>
+
+            <div *ngIf="protocolForm.get('tTracksuit_required')?.touched">
+              <div class="me-2 text-danger">
+                <ng-container *ngIf="protocolForm.get('tTracksuit_required')?.errors?.['required']">Track suit is
+                  required</ng-container>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-12 mb-3">
+            <select class="form-select" formControlName="tTracksuit_size"
+              [attr.disabled]="getFormValue('tTracksuit_required') != '1' ? true : null">
+              <option value="" selected="selected">TRACK SUIT SIZE<span
+                  *ngIf="getFormValue('tTracksuit_required') == '1'">*</span></option>
+              <option *ngFor="let size of shirtSizelist" [value]="size.value">{{size.text}}</option>
+
+            </select>
+
+            <div *ngIf="protocolForm.get('tTracksuit_size')?.touched">
+              <div class="me-2 text-danger">
+                <ng-container *ngIf="protocolForm.get('tTracksuit_size')?.errors?.['required']">Track suit size is
+                  required</ng-container>
+              </div>
+            </div>
+          </div>
+          <hr>
+          <div class="col-12 mb-2">
+            <h3 class="blue-heading text-uppercase">Travel Details</h3>
+          </div>
+
+          <div class="col-md-6 col-12 mb-3">
+            <span class="inputIcon">
+              <mat-form-field appearance="fill" class="w-100" (click)="arrivalDatePicker.open()" (keypress)="false"
+                [floatLabel]="'never'">
+                <input matInput style="color: #212529;" [matDatepicker]="arrivalDatePicker"
+                  formControlName="arrivaldate" placeholder="Arrival Date">
+                <mat-datepicker-toggle matSuffix [for]="arrivalDatePicker"></mat-datepicker-toggle>
+                <mat-datepicker #arrivalDatePicker></mat-datepicker>
+              </mat-form-field>
+
+              <div *ngIf="protocolForm.get('arrivaldate')?.touched">
+                <div class="me-2 text-danger">
+                  <ng-container *ngIf="protocolForm.get('arrivaldate')?.errors?.['required']">Arrival date is
+                    required</ng-container>
+                </div>
+              </div>
+            </span>
+          </div>
+
+          <div class="col-md-6 col-12 mb-3">
+            <span class="inputIcon">
+              <input type="text" class="form-control" placeholder="Arrival Flight Number"
+                formControlName="flight_number" minlength="1" maxlength="255" appAlphanumericSpecial />
+            </span>
+
+            <div *ngIf="protocolForm.get('flight_number')?.touched">
+              <div class="me-2 text-danger">
+                <ng-container *ngIf="protocolForm.get('flight_number')?.errors?.['required']">Flight number is
+                  required</ng-container>
+                <ng-container
+                  *ngIf="protocolForm.get('flight_number')?.errors?.['minlength'] || protocolForm.get('flight_number')?.errors?.['maxlength']">Enter
+                  valid flight number</ng-container>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-12 mb-3">
+            <select name="" id="" class="form-select" formControlName="arrival_time">
+              <option value="" selected="selected">Arrival Time (24 hours)</option>
+              <ng-container *ngFor="let time of timeArray">
+                <option [value]="time">{{time}}</option>
+              </ng-container>
+            </select>
+
+            <div *ngIf="protocolForm.get('arrival_time')?.touched">
+              <div class="me-2 text-danger">
+                <ng-container *ngIf="protocolForm.get('arrival_time')?.errors?.['required']">Arrival time is
+                  required</ng-container>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-12 mb-3">
+
+            <span class="inputIcon">
+              <ng-container *ngIf="getFormValue('arrivaldate') == ''">
+                <mat-form-field appearance="fill" class="w-100" (click)="departureDatePicker.open()" (keypress)="false"
+                  [floatLabel]="'never'" class="disabled-field w-100">
+                  <input placeholder="Departure Date" matInput [matDatepicker]="departureDatePicker"
+                    formControlName="depparture_date" [min]="getFormValue('arrivaldate')" [disabled]="true">
+                  <mat-datepicker-toggle matSuffix [for]="departureDatePicker"></mat-datepicker-toggle>
+                  <mat-datepicker #departureDatePicker></mat-datepicker>
+                </mat-form-field>
+
+              </ng-container>
+              <ng-container *ngIf="getFormValue('arrivaldate') != ''">
+                <mat-form-field appearance="fill" class="w-100" (click)="departureDatePicker.open()" (keypress)="false"
+                  [floatLabel]="'never'">
+                  <input placeholder="Departure Date" matInput [matDatepicker]="departureDatePicker"
+                    formControlName="depparture_date" [min]="getFormValue('arrivaldate')">
+                  <mat-datepicker-toggle matSuffix [for]="departureDatePicker"></mat-datepicker-toggle>
+                  <mat-datepicker #departureDatePicker></mat-datepicker>
+
+
+                </mat-form-field>
+              </ng-container>
+            </span>
+
+            <div *ngIf="protocolForm.get('depparture_date')?.touched">
+              <div class="me-2 text-danger">
+                <ng-container *ngIf="protocolForm.get('depparture_date')?.errors?.['required']">Depparture date is
+                  required</ng-container>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-12 mb-3">
+            <span class="inputIcon">
+              <input type="text" class="form-control" placeholder="Departure Flight Number"
+                formControlName="depparture_flight_number" minlength="1" maxlength="255" appAlphanumericSpecial />
+            </span>
+
+            <div *ngIf="protocolForm.get('depparture_flight_number')?.touched">
+              <div class="me-2 text-danger">
+                <ng-container *ngIf="protocolForm.get('depparture_flight_number')?.errors?.['required']">Depparture
+                  Flight number is required</ng-container>
+                <ng-container
+                  *ngIf="protocolForm.get('depparture_flight_number')?.errors?.['minlength'] || protocolForm.get('depparture_flight_number')?.errors?.['maxlength']">Enter
+                  valid depparture flight number</ng-container>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-12 mb-3">
+            <span class="inputIcon">
+              <select class="form-select" formControlName="depparture_time">
+                <option value="" selected="selected">Departure Time(24 hours)</option>
+                <ng-container *ngFor="let time of timeArray">
+                  <option [value]="time">{{time}}</option>
+                </ng-container>
+
+
+              </select>
+            </span>
+
+            <div *ngIf="protocolForm.get('depparture_time')?.touched">
+              <div class="me-2 text-danger">
+                <ng-container *ngIf="protocolForm.get('depparture_time')?.errors?.['required']">Depparture time is
+                  required</ng-container>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-12 mb-3">
+            <span class="inputIcon">
+              <select class="form-select" formControlName="accommodation">
+                <option disabled selected="selected" value="">Is Accommodation Required?</option>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+              </select>
+            </span>
+            <div *ngIf="protocolForm.get('accommodation')?.touched">
+              <div class="me-2 text-danger">
+                <ng-container *ngIf="protocolForm.get('accommodation')?.errors?.['required']">Accommodation is
+                  required</ng-container>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-12 mb-3">
+            <span class="inputIcon">
+              <select class="form-select" formControlName="transport">
+                <option disabled value="" selected="selected">Is Transport Required?</option>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+              </select>
+            </span>
+            <div *ngIf="protocolForm.get('transport')?.touched">
+              <div class="me-2 text-danger">
+                <ng-container *ngIf="protocolForm.get('transport')?.errors?.['required']">Transport is
+                  required</ng-container>
+              </div>
+            </div>
+          </div>
+
+
+          <div class=" col-12 mb-3">
+            <div class="form-check me-3">
+              <input class="form-check-input" type="checkbox" value="" id="flexCheckChecked"
+                formControlName="termsAndConditions">
+              <label class="form-check-label" for="flexCheckChecked">
+                I agree to <span class="text-primary ms-1">Terms and Conditions</span>
+              </label>
+            </div>
+
+          </div>
+
+
+
+        </div> -->
+        <div class="row align-items-center justify-content-center">
+
+          <div class=" col-12 mb-3">
+            <!-- <ng-container *ngIf="getFormValue('termsAndConditions') != true">
+              <button type="submit" class="btn btn-blue w-100 " disabled>VERIFY OTP</button>
+
+            </ng-container> -->
+            <!-- <ng-container *ngIf="getFormValue('termsAndConditions') == true">
+
+              <button type="submit" class="btn btn-blue w-100 ">VERIFY OTP</button>
+
+            </ng-container> -->
+            <ng-container>
+
+              <button type="submit" class="btn btn-blue w-100 ">Submit</button>
+
+            </ng-container>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<app-loader *ngIf="mainLoader"></app-loader>

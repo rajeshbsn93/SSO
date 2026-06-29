@@ -1,0 +1,592 @@
+<div class="academySignup ">
+  <div class="container">
+    <div class="card border-0">
+      <div class="text-center mb-3 mb-md-4">
+        <!-- <h1  class="mb-lg-3">KHELO INDIA WINTER GAMES</h1> -->
+        <h1  class="mb-lg-3">KHELO INDIA GAMES</h1>
+        <h2 class="mb-lg-3">Volunteer Registration</h2>
+        <h5>Welcome ! Please register to your account.</h5>
+      </div>
+      <form [formGroup]="volunteerForm">
+        <div class="row justify-content-center align-items-center   mb-3">
+          <div class="col-auto">
+            <div class="profile-image-competetion-registration">
+              <i (click)="fileInput.click()">
+
+                <ng-container *ngIf="profilePicUrl; else demoProfilePic">
+                  <img [src]="profilePicUrl" class="img-fluid" alt="profile photo">
+                </ng-container>
+
+                <ng-template #demoProfilePic>
+                  <img src="../../assets/images/placeholderProfile.png" class="img-fluid" alt="">
+                </ng-template>
+              </i>
+
+              <i class="fa-solid fa-plus profile-plus">
+                <input type="file" class="form-control" #fileInput (change)="profilePicFileUpload(fileInput.files)" [hidden]="true" accept=".png, .jpg, .jpeg">
+              </i>
+
+            </div>
+            <div *ngIf="volunteerForm.get('volunteer_image_path')?.touched && volunteerForm.get('volunteer_image_path')?.value==''">
+              <div class="me-2 text-danger">Image Required</div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="row mt-3">
+          <div class="col-12 mb-2">
+            <h3 class="blue-heading text-uppercase">Personal Information</h3>
+          </div>
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <input type="text" class="form-control" placeholder="Enter Full Name*" formControlName="volunteer_name" Onlystring/>
+            </span>
+
+            <div *ngIf="volunteerForm.get('volunteer_name')?.touched && volunteerForm.get('volunteer_name')?.errors?.['required']">
+              <div class="me-2 text-danger">Name Required</div>
+            </div>
+
+          </div>
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <mat-form-field appearance="fill" class="w-100" (click)="datePicker.open()" (keypress)="false">
+                <mat-label>Date of Birth</mat-label>
+                <input matInput [matDatepicker]="datePicker" [max]="todayMinDate"  formControlName="date_of_birth">
+                <mat-datepicker-toggle matSuffix [for]="datePicker"></mat-datepicker-toggle>
+                <mat-datepicker #datePicker></mat-datepicker>
+              </mat-form-field>
+            </span>
+            <div *ngIf="volunteerForm.get('date_of_birth')?.touched && volunteerForm.get('date_of_birth')?.errors?.['required']">
+              <div class="me-2 text-danger">DOB Required</div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <input type="email" #emailID class="form-control" (change)="checkValidCredential(emailID.value,'2','email_id')" formControlName="email_id" placeholder="Enter Email ID" appEmail/>
+            </span>
+            <div *ngIf="volunteerForm.controls['email_id'].touched &&  volunteerForm.controls['email_id'].invalid" class="text-danger">
+              <small *ngIf="volunteerForm.controls['email_id'].errors && volunteerForm.controls['email_id'].errors['email']">
+                Invalid Email
+              </small>
+            </div>
+          </div>
+
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <input type="text" #mobileNo class="form-control" (change)="checkValidCredential(mobileNo.value,'1','phone_no')" formControlName="phone_no"  [maxlength]="10"  placeholder="Enter Mobile Number*" appMobileNumber />
+            </span>
+            <div *ngIf="volunteerForm.controls['phone_no'].touched &&  volunteerForm.controls['phone_no'].invalid"
+            class="text-danger">
+            <div *ngIf="volunteerForm.controls['phone_no'].errors && volunteerForm.controls['phone_no'].errors['required']">
+              Phone is Required
+            </div>
+            <small *ngIf="volunteerForm.controls['phone_no'].errors && volunteerForm.controls['phone_no'].errors['pattern']">
+              Invalid Phone
+            </small>
+          </div>
+          </div>
+
+
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <select class="form-select" formControlName="gender">
+                <!-- <select  class="form-select" > -->
+                <option ngValue="" selected="selected">Select Gender</option>
+                <option ngValue="M">Male</option>
+                <option ngValue="F">Female</option>
+              </select>
+            </span>
+            <div *ngIf="volunteerForm.get('gender')?.touched && volunteerForm.get('gender')?.errors?.['required']">
+              <div class="me-2 text-danger">Gender Required</div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <input type="text" class="form-control" formControlName="comm_address" placeholder="Enter Address*">
+            </span>
+            <div
+              *ngIf="volunteerForm.get('comm_address')?.touched && volunteerForm.get('comm_address')?.errors?.['required']">
+              <div class="me-2 text-danger">Address Required</div>
+            </div>
+          </div>
+
+          <hr>
+          <div class="col-12 my-2">
+            <h3 class="blue-heading text-uppercase">UNIVERSITY / Institute Information</h3>
+          </div>
+         
+          <div class="col-md-6 col-12 mb-3">
+            <span class="inputIcon">
+              <input type="text" class="form-control" placeholder="Enter University/Institute Full Name*"
+                formControlName="institute_name" Onlystring>
+            </span>
+
+            <div
+              *ngIf="volunteerForm.get('institute_name')?.touched && volunteerForm.get('institute_name')?.errors?.['required']">
+              <div class="me-2 text-danger">University/Institute Name Required</div>
+            </div>
+          </div>
+          <div class="col-md-6 col-12 mb-3">
+            <span class="inputIcon">
+              <input type="text" class="form-control" placeholder="Enter University/Institute Email ID*"
+                formControlName="institute_email_id" appEmail>
+            </span>
+
+            <div
+              *ngIf="volunteerForm.controls['institute_email_id'].touched &&  volunteerForm.controls['institute_email_id'].invalid"
+              class="text-danger">
+              <div
+                *ngIf="volunteerForm.controls['institute_email_id'].errors && volunteerForm.controls['institute_email_id'].errors['required']">
+                University/Institute Email is Required
+              </div>
+              <small
+                *ngIf="volunteerForm.controls['institute_email_id'].errors && volunteerForm.controls['institute_email_id'].errors['email']">
+                Invalid Email</small>
+            </div>
+          </div>
+          <div class="col-md-6 col-12 mb-3">
+            <span class="inputIcon">
+              <input type="text"  onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) 
+              ? null 
+              : event.charCode >= 48 && event.charCode <= 57" class="form-control" placeholder="Enter University/Institute Phone Number*"
+                formControlName="institute_phone_no">
+            </span>
+
+            <div
+              *ngIf="volunteerForm.get('institute_phone_no')?.touched && volunteerForm.get('institute_phone_no')?.errors?.['required']">
+              <div class="me-2 text-danger">University/Institute Phone Number Required</div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-12 mb-3">
+            <span class="inputIcon">
+              <input type="text" class="form-control" placeholder="Enter University/Institute Address*"
+                formControlName="institute_address">
+            </span>
+
+            <div
+              *ngIf="volunteerForm.get('institute_address')?.touched && volunteerForm.get('institute_address')?.errors?.['required']">
+              <div class="me-2 text-danger">University/Institute Address Required</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-12 mb-3">
+           <div class="row">
+            <div class="form-floating  position-relative ">
+              <div
+                class="inputFileUpload-wraper border rounded-1 p-2 d-flex flex-lg-row flex-column align-items-center justify-content-lg-between justify-content-md-center ">
+                <div class="upload-button-text ">
+                  Upload Document (Voter ID, etc)*
+                </div>
+               <div class="d-flex align-items-center ">
+                <div class="inputfileLevel d-flex align-items-center position-relative ">
+                  <span class="text-uppercase uploadLevel ">Upload</span>
+                  <input type="file" class="inputUpload" #documentFileInput (change)="uploadAadhar(documentFileInput.files)"
+                    accept=".gif, .jpg, .jpeg, .png, .xls, .xlsx, .doc, .docx, .pdf">
+                </div>
+
+                <a class="ms-2 eyeIcon" *ngIf="this.volunteerForm.get('upload_doc_path')?.value" [href]="this.fileUrl + this.volunteerForm.get('upload_doc_path')?.value" target="_blank">
+                  <mat-icon>remove_red_eye</mat-icon>
+                </a>
+               </div>
+              </div>
+            </div>
+           
+           </div>
+            <div
+              *ngIf="volunteerForm.get('upload_doc_path')?.touched && volunteerForm.get('upload_doc_path')?.value=='' ">
+              <div class="me-2 text-danger">Document Required</div>
+            </div>
+          </div>
+          <div class="col-12 mb-3">
+            <div class="form-floating  position-relative ">
+              <div
+                class="inputFileUpload-wraper border rounded-1 p-2 d-flex flex-lg-row flex-column align-items-center justify-content-lg-between justify-content-md-center ">
+                <div class="upload-button-text ">
+                  Upload Previous Volunteer Certificate
+                </div>
+                <div class="d-flex align-items-center">
+                  <div class="inputfileLevel d-flex align-items-center position-relative ">
+                    <span class="text-uppercase uploadLevel ">Upload</span>
+                    <input type="file" class="inputUpload" #previousDocument (change)="previousVolunterDocument(previousDocument.files)"
+                      accept=".gif, .jpg, .jpeg, .png, .xls, .xlsx, .doc, .docx, .pdf">
+                      <mat-icon *ngIf="false" class="ms-2">remove_red_eye</mat-icon>
+                  </div>
+                  <a class="ms-2" *ngIf="this.volunteerForm.get('prev_certificate_path')?.value" [href]="this.fileUrl + this.volunteerForm.get('prev_certificate_path')?.value" target="_blank">
+                    <mat-icon class="" >remove_red_eye</mat-icon>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-12 mb-3">
+            <h6 class="fw-bold text-dark">Have you ever convicted to pled guilty to any crime? If yes, please explain
+            </h6>
+            <div class="d-flex">
+              <div class="form-check me-3">
+                <input class="form-check-input" type="radio" value="1" (change)="isRadioButtonChange('is_guilty','guilty_reason')" 
+                formControlName="is_guilty" name="is_guilty" id="is_guilty"/>
+                <label class="form-check-label" for="is_guilty">
+                  Yes
+                </label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" name="is_guilty" type="radio" (change)="isRadioButtonChange('is_guilty','guilty_reason')" formControlName="is_guilty" value="0"
+                  id="is_guilty"/>
+                <label class="form-check-label" for="is_guilty">
+                  No
+                </label>
+              </div>
+            </div>
+            <div *ngIf="volunteerForm.get('is_guilty')?.touched && volunteerForm.get('is_guilty')?.errors?.['required']">
+              <div class="me-2 text-danger">Required</div>
+            </div>
+            <div class="mt-2">
+              <input type="text" class="form-control" formControlName="guilty_reason" placeholder="Reason for Crime">
+              <div *ngIf="volunteerForm.get('guilty_reason')?.touched && volunteerForm.get('is_guilty')?.value=='1' && volunteerForm.get('guilty_reason')?.value==''">
+                <div class="me-2 text-danger">Reason Required</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-12 mb-3">
+            <h6 class="fw-bold text-dark">Have you ever been involved in any incident of crime against child? If yes,
+              please explain</h6>
+            <div class="d-flex">
+              <div class="form-check me-3">
+                <input class="form-check-input" type="radio" name="is_involved_child_crime" (change)="isRadioButtonChange('is_involved_child_crime','involved_in_child_crime')"
+                  formControlName="is_involved_child_crime" value="1"/>
+                <label class="form-check-label" for="is_involved_child_crime">
+                  Yes
+                </label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="is_involved_child_crime" (change)="isRadioButtonChange('is_involved_child_crime','involved_in_child_crime')"
+                  formControlName="is_involved_child_crime" value="0">
+                <label class="form-check-label" for="is_involved_child_crime">
+                  No
+                </label>
+              </div>
+            </div>
+            <div *ngIf="volunteerForm.get('is_involved_child_crime')?.touched && volunteerForm.get('is_involved_child_crime')?.errors?.['required']">
+              <div class="me-2 text-danger">Required</div>
+            </div>
+            <div class="mt-2">
+              <input type="text" class="form-control" formControlName="involved_in_child_crime"
+              placeholder="Reason for Child Crime">
+              <div *ngIf="volunteerForm.get('involved_in_child_crime')?.touched && volunteerForm.get('is_involved_child_crime')?.value=='1' && volunteerForm.get('involved_in_child_crime')?.value=='' ">
+                <div class="me-2 text-danger">Reason Required</div>
+              </div>
+            </div>
+          </div>
+          <!-- <div class="col-md-6 col-12 mb-3">
+            <input type="text" class="form-control" formControlName="guilty_reason" placeholder="Reason for Crime">
+            <div *ngIf="volunteerForm.get('guilty_reason')?.touched && volunteerForm.get('is_guilty')?.value=='1' && volunteerForm.get('guilty_reason')?.value==''">
+              <div class="me-2 text-danger">Reason Required</div>
+            </div>
+          </div>
+          <div class="col-md-6 col-12 mb-3">
+            <input type="text" class="form-control" formControlName="involved_in_child_crime"
+              placeholder="Reason for Child Crime">
+              <div *ngIf="volunteerForm.get('involved_in_child_crime')?.touched && volunteerForm.get('is_involved_child_crime')?.value=='1' && volunteerForm.get('involved_in_child_crime')?.value=='' ">
+                <div class="me-2 text-danger">Reason Required</div>
+              </div>
+          </div> -->
+          <div class="col-md-6 col-12 mb-3">
+            <h6 class="fw-bold text-dark">Have you ever had/have problems with drugs/ alcohol? if yes please explain
+            </h6>
+            <div class="d-flex">
+              <div class="form-check me-3">
+                <input class="form-check-input" type="radio" value="1" formControlName="is_drug_problem"
+                (change)="isRadioButtonChange('is_drug_problem','problems_with_drugs_alcohol')"
+                  name="is_drug_problem" id="is_drug_problem">
+                <label class="form-check-label" for="is_drug_problem">
+                  Yes
+                </label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" value="0" formControlName="is_drug_problem"
+                  name="is_drug_problem" id="is_drug_problem" (change)="isRadioButtonChange('is_drug_problem','problems_with_drugs_alcohol')" >
+                <label class="form-check-label" for="is_drug_problem">
+                  No
+                </label>
+              </div>
+            </div>
+            <div *ngIf="volunteerForm.get('is_drug_problem')?.touched && volunteerForm.get('is_drug_problem')?.errors?.['required']">
+              <div class="me-2 text-danger">Required</div>
+            </div>
+            <div class="mt-2">
+              <input type="text" class="form-control" formControlName="problems_with_drugs_alcohol"
+              placeholder="Explanation for addiction">
+              <div *ngIf="volunteerForm.get('problems_with_drugs_alcohol')?.touched && volunteerForm.get('is_drug_problem')?.value=='1' && volunteerForm.get('problems_with_drugs_alcohol')?.value=='' ">
+                <div class="me-2 text-danger">Reason Required</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-12 mb-3 d-flex flex-column justify-content-between">
+            <h6 class="fw-bold text-dark">What do you hope to gain by volunteering for Khelo India?</h6>
+            <div class="mt-2">
+              <input type="text" class="form-control" formControlName="reason_to_get_volunteer"
+              placeholder="Reasons for Volunteering">
+              <div *ngIf="volunteerForm.get('reason_to_get_volunteer')?.touched && volunteerForm.get('reason_to_get_volunteer')?.errors?.['required']">
+                <div class="me-2 text-danger">Reason Required</div>
+              </div>
+            </div>
+          </div>
+          <!-- <div class="col-md-6 col-12 mb-3">
+            <input type="text" class="form-control" formControlName="problems_with_drugs_alcohol"
+              placeholder="Explanation for addication">
+              <div *ngIf="volunteerForm.get('problems_with_drugs_alcohol')?.touched && volunteerForm.get('is_drug_problem')?.value=='1' && volunteerForm.get('problems_with_drugs_alcohol')?.value=='' ">
+                <div class="me-2 text-danger">Reason Required</div>
+              </div>
+          </div>
+          <div class="col-md-6 col-12 mb-3">
+            <input type="text" class="form-control" formControlName="reason_to_get_volunteer"
+              placeholder="Reasons for Volunteering">
+              <div *ngIf="volunteerForm.get('reason_to_get_volunteer')?.touched && volunteerForm.get('reason_to_get_volunteer')?.errors?.['required']">
+                <div class="me-2 text-danger">Reason Required</div>
+              </div>
+          </div> -->
+
+
+          <!-- <div class="col-md-6 col-12 mb-3">
+            <h6 class="fw-bold text-dark">Registration for Khelo India Games.</h6>
+            <div class="d-flex"> -->
+
+              <!-- <div class="form-check me-3">
+                <input class="form-check-input" type="radio" value="1" (change)="isRadioButtonChange('Is_Regis_for_Khelo_India','Game_City')" formControlName="Is_Regis_for_Khelo_India"
+                  name="Is_Regis_for_Khelo_India" id="flexCheckChecked" checked>
+                <label class="form-check-label" for="flexCheckChecked">
+                  Yes
+                </label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" value="0" (change)="isRadioButtonChange('Is_Regis_for_Khelo_India','Game_City')" formControlName="Is_Regis_for_Khelo_India"
+                  name="Is_Regis_for_Khelo_India" id="flexCheckChecked" checked>
+                <label class="form-check-label" for="flexCheckChecked">
+                  No
+                </label>
+              </div> -->
+            <!-- </div>
+            <div *ngIf="volunteerForm.get('Is_Regis_for_Khelo_India')?.touched && volunteerForm.get('Is_Regis_for_Khelo_India')?.errors?.['required']">
+              <div class="me-2 text-danger">Required</div>
+            </div>
+          </div> -->
+          <!-- <div class="col-md-6 col-12 mb-3">
+            <h6 class="fw-bold text-dark">Are you registering for Khelo India Para Games?</h6>
+            <div class="d-flex">
+              <div class="form-check me-3">
+                <input class="form-check-input" type="radio" value="1"  formControlName="Is_Regis_for_Paralympic"
+                  name="Is_Regis_for_Paralympic" id="flexCheckChecked" >
+                <label class="form-check-label" for="flexCheckChecked">
+                  Yes
+                </label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" value="0" formControlName="Is_Regis_for_Paralympic"
+                  name="Is_Regis_for_Paralympic" id="flexCheckChecked" >
+                <label class="form-check-label" for="flexCheckChecked">
+                  No
+                </label>
+              </div>
+            </div>
+            <div *ngIf="volunteerForm.get('Is_Regis_for_Paralympic')?.touched && volunteerForm.get('Is_Regis_for_Paralympic')?.errors?.['required']">
+              <div class="me-2 text-danger">Required</div>
+            </div>
+          </div> -->
+
+          <div class="col-12 mb-3">
+            <h6 class="fw-bold text-dark mb-0">Are you registering for</h6>
+            <!-- <div class="d-flex"> -->
+              <!-- <div class="form-check me-3"> -->
+                <!-- <input class="form-check-input" type="radio" value="1"  formControlName="Is_Regis_for_Paralympic"
+                  name="Is_Regis_for_Paralympic" id="flexCheckChecked" >
+                <label class="form-check-label" for="flexCheckChecked">
+                  Yes
+                </label> -->
+               
+              <!-- </div> -->
+              <!-- <div class="form-check">
+                <input class="form-check-input" type="radio" value="0" formControlName="Is_Regis_for_Paralympic"
+                  name="Is_Regis_for_Paralympic" id="flexCheckChecked" >
+                <label class="form-check-label" for="flexCheckChecked">
+                  No
+                </label>
+              </div> -->
+            <!-- </div> -->
+            
+          </div>
+          <div class="col-md-6 col-12 mb-3">
+            <select #games class="form-select" formControlName="registering_for" (change)="gamesChange(games.value)">
+              <option value="" disabled>Select Khelo India Games*</option>
+              <option value="Khelo India Tribal Games">Khelo India Tribal Games</option>
+              <option value="Khelo India Winter Games" >Khelo India Winter Games</option>
+              <option value="Khelo India Youth Games">Khelo India Youth Games</option>
+              <option value="Khelo India Water Games">Khelo India Water Games</option>
+              <option value="Khelo India University Games">Khelo India University Games</option>
+              <option value="Khelo India Para Games">Khelo India Para Games</option>
+              <option value="Khelo India Beach Games">Khelo India Beach Games</option>              
+              <option value="Not Applicable">Not Applicable</option>
+            </select>
+            <div *ngIf="volunteerForm.get('registering_for')?.touched && volunteerForm.get('registering_for')?.errors?.['required']">
+              <div class="me-2 text-danger">Required</div>
+            </div>
+            <!-- <div *ngIf="volunteerForm.get('Game_City')?.touched && volunteerForm.get('Is_Regis_for_Paralympic')?.value=='1'">
+              <div class="me-2 text-danger">Game City Required</div>
+            </div> -->
+          </div>
+          <div class="col-md-6 col-12 mb-3 ">
+            <select formControlName="game_City" class="form-select" >
+              <option value="" disabled>Select City*</option>
+              <!-- <option value="1" selected="selected">Delhi</option> -->
+              <option *ngFor="let city of cityList" [value]="city.key">{{city.value}}</option>
+            </select>
+            <div *ngIf="volunteerForm.get('game_City')?.touched && volunteerForm.get('game_City')?.errors?.['required']">
+              <div class="me-2 text-danger">Game City Required</div>
+            </div>
+          </div>
+
+          <!-- <div class="col-md-6 col-12 mb-3">
+            <select name="" id="" class="form-select" formControlName="Game_City">
+              <option value="">Select City</option>
+            </select>
+            <div *ngIf="volunteerForm.get('Game_City')?.touched && volunteerForm.get('Is_Regis_for_Paralympic')?.value=='1'">
+              <div class="me-2 text-danger">Game City Required</div>
+            </div>
+          </div> -->
+
+          <hr>
+          <div class="col-12 mb-2">
+            <h3 class="blue-heading text-uppercase">Sizes(Track Suit/T-shirt)</h3>
+          </div>
+          <div class="col-md-6 col-12 mb-3">
+            <select name="" id="" class="form-select" formControlName="track_suit_size">
+              <option value="" selected="selected">Select Track Suit Size</option>
+              <option *ngFor="let track of trackShirtSize" [value]="track.value">{{track.text}}</option>
+            </select>
+            <div *ngIf="volunteerForm.get('track_suit_size')?.touched && volunteerForm.get('track_suit_size')?.errors?.['required']">
+              <div class="me-2 text-danger">Track Suit Size Required</div>
+            </div>
+          </div>
+          <div class="col-md-6 col-12 mb-3">
+            <select name="" id="" class="form-select" formControlName="tshirt_size">
+              <option value="" selected="selected">Select T-Shirt Size</option>
+              <option  *ngFor="let shirt of trackShirtSize" [value]="shirt.value">{{shirt.text}}</option>
+            </select>
+            <div *ngIf="volunteerForm.get('tshirt_size')?.touched && volunteerForm.get('tshirt_size')?.errors?.['required']">
+              <div class="me-2 text-danger">T-Shirt Size Required</div>
+            </div>
+          </div>
+          <hr>
+          <div class="col-12 mb-2">
+            <h3 class="blue-heading text-uppercase">Bank Details</h3>
+          </div>
+
+          <div class="col-md-6 col-12 mb-3">
+            <input type="text" class="form-control" #ifscCode formControlName="ifsc_code" (change)="getBankDetails(ifscCode.value)" placeholder="Enter IFSC Number">
+            <div *ngIf="volunteerForm.get('ifsc_code')?.touched && volunteerForm.get('ifsc_code')?.errors?.['required']">
+              <div class="me-2 text-danger">IFSC Code Required</div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-12 mb-3">
+            <input type="text" class="form-control" formControlName="bank_account_number" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) 
+            ? null 
+            : event.charCode >= 48 && event.charCode <= 57"
+              placeholder="Enter Bank Account Number">
+              <div *ngIf="volunteerForm.get('bank_account_number')?.touched && volunteerForm.get('bank_account_number')?.errors?.['required']">
+                <div class="me-2 text-danger">Bank Account Number Required</div>
+              </div>
+          </div>
+
+          <div class="col-md-6 col-12 mb-3">
+            <input type="text" class="form-control" formControlName="bank_name" [readOnly]="true"  placeholder="Enter Bank Name">
+          </div>
+
+          <div class="col-md-6 col-12 mb-3">
+            <!-- <ng-template *ngIf="bankBranchName==''"> -->
+              <!-- <input type="text" class="form-control"  [readOnly]="true" placeholder="Bank Branch"> -->
+            <!-- </ng-template> -->
+            <!-- <ng-template *ngIf="bankBranchName!=''"> -->
+              <input type="text" class="form-control" [value]="bankBranchName"   placeholder="Branch Name" [readOnly]="true">
+            <!-- </ng-template> -->
+          </div>
+
+          <div class="col-md-6 col-12 mb-3">
+            <input type="text" #panCard class="form-control" (input)="panCard.value = panCard.value.toUpperCase()" formControlName="pancard_number"
+              placeholder="Enter PAN Card Number">
+              
+              <div *ngIf="volunteerForm.controls['pancard_number']?.touched &&  volunteerForm.controls['pancard_number']?.invalid" class="text-danger">
+                <!-- <div *ngIf="volunteerForm.controls['pancard_number']?.errors && volunteerForm.controls['pancard_number']?.errors?.['required']">
+                    PAN Card Number is Required
+                </div> -->
+                <small *ngIf="volunteerForm.controls['pancard_number']?.errors && volunteerForm.controls['pancard_number']?.errors?.['pattern']">
+                  Please Enter Your Correct Pan Card</small>
+              </div>
+          </div>
+          <div class="col-md-6 col-12 mb-3">
+            <div class="form-floating  position-relative ">
+              <div
+                class="inputFileUpload-wraper border rounded-1 p-2 d-flex flex-lg-row flex-column align-items-center justify-content-lg-between justify-content-md-center ">
+                <div class="upload-button-text ">
+                  Cancelled Cheque / Passbook
+                </div>
+                <div class="d-flex align-items-center">
+                  <div class="inputfileLevel d-flex align-items-center position-relative ">
+                    <span class="text-uppercase uploadLevel ">Upload</span>
+                    <input type="file" class="inputUpload" #cancelledCheque (change)="cancelCheque(cancelledCheque.files)"
+                      accept=".gif, .jpg, .jpeg, .png, .xls, .xlsx, .doc, .docx, .pdf">
+                      <!-- <mat-icon *ngIf="false" class="ms-2">remove_red_eye</mat-icon> -->
+                    <!-- <input type="hidden"  > -->
+                  </div>
+                  <a class="ms-2" *ngIf="this.volunteerForm.get('cancelled_cheque_upload')?.value" [href]="this.fileUrl + this.volunteerForm.get('cancelled_cheque_upload')?.value" target="_blank">
+                    <mat-icon class="" >remove_red_eye</mat-icon>
+                  </a>
+                </div>
+                
+                <!-- <a *ngIf="viewPathNew" [href]="viewPathNew" target="_blank">
+              <mat-icon class="position-absolute" style="right: 10px; top: 25%;">remove_red_eye</mat-icon>
+            </a> -->
+              </div>
+            </div>
+            <!-- <div
+              *ngIf="volunteerForm.get('cancelled_cheque_upload')?.touched && volunteerForm.get('cancelled_cheque_upload')?.value=='' ">
+              <div class="me-2 text-danger">Cancelled Cheque Required</div>
+            </div> -->
+          </div>
+          <div class=" col-12 mb-3">
+            <div class="form-check me-3">
+              <input class="form-check-input" type="checkbox" value="" id="flexCheckChecked" formControlName="isSucess">
+              <label class="form-check-label" for="flexCheckChecked">
+                I agree to Terms and Conditions
+              </label>
+            </div>
+
+          </div>
+
+
+
+        </div>
+        <div class="row align-items-center justify-content-center">
+          <!-- <div class="col-md-auto col-12 mb-3">
+            <a href="#" class="text-primary">Clear Form</a>
+          </div> -->
+          <div class=" col-12 mb-3">
+
+            <button type="button" class="btn btn-blue w-100 " (click)="saveVolunterRegistration()">VERIFY OTP</button>
+            <!-- <button type="submit" class="btn btn-blue w-100 " (click)="check()">CHECK</button> -->
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- <img src="/" class="img-fluid" alt=""> -->
+</div>
+
+<app-loader *ngIf="mainLoader"></app-loader>
+<app-loader *ngIf="mainLoader1"></app-loader>
+<app-loader *ngIf="mainLoader2"></app-loader>

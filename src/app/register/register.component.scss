@@ -1,0 +1,20 @@
+:host .btn-balance-wrapper {
+  width: 56px;
+  height: 56px;
+}
+
+:host ::ng-deep .back-btn .mat-button-wrapper {
+  line-height: 16px !important;
+}
+
+:host ::ng-deep .back-btn .mat-button-focus-overlay {
+  height: 56px;
+}
+
+:host ::ng-deep .mat-fab:not([class*=mat-elevation-z]) {
+  box-shadow: 0px 3px 5px -1px rgba(0, 0, 0, 0.01), 0px 6px 10px 0px rgba(0, 0, 0, 0.02), 0px 1px 18px 0px rgba(0, 0, 0, 0.04);
+}
+
+@media(max-width:575.8px){
+  .midtitle h2{font-size: 25px;padding-bottom: 10px;}
+}

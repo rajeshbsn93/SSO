@@ -1,0 +1,95 @@
+<div class="container-fluid p-2 border border-blue">
+  <!-- <div class="row p-2">
+    <nav mat-tab-nav-bar>
+      <a mat-tab-link
+        (click)="activeTab = 1"
+        [active]="activeTab == 1"
+        class="fw-bold" 
+      > PROFILE </a>
+      <a mat-tab-link
+        (click)="activeTab = 2"
+        [active]="activeTab == 2"
+        class="fw-bold"
+      > DISCIPLINE </a>
+    </nav>
+  </div> -->
+  <div class="row g-0">
+    <div class="d-flex justify-content-between align-items-center">
+      <span class="h4 m-0 text-blue fw-bold px-2"> PROFILE </span>
+      <button
+        type="button"
+        class="btn btn-blue bg-danger py-1 text-nowrap mx-2"
+        (click)="logout()"
+      >
+        LOG OUT
+      </button>
+    </div>
+    <hr class="my-2" />
+  </div>
+  <div class="row">
+    <div class="col p-2 text-center">
+      <img
+        class="user-img m-4"
+        [src]="picUrl || '/assets/images/default-user.svg'"
+        [ngStyle]="{
+          padding: picUrl ? '0px' : '40px',
+          objectFit: picUrl ? 'cover' : 'contain'
+        }"
+      />
+      <div class="h4 fw-bold m-0">
+        {{ sessionData?.profileData?.fullName | uppercase }}
+      </div>
+    </div>
+  </div>
+  <div class="row justify-content-center p-2">
+    <div class="col-sm-6 col-md-4 text-center" *ngIf="sessionData?.userData?.nsrs_id">
+      <span class="fw-bold text-nowrap">NSRS ID: </span
+      ><span>{{ sessionData?.userData?.nsrs_id }}</span>
+    </div>
+    <div class="col-sm-6 col-md-4 text-center">
+      <span class="fw-bold text-nowrap">USER ID: </span
+      ><span>{{ sessionData?.userData?.user_id }}</span>
+    </div>
+    <div class="col-sm-6 col-md-4 text-center">
+      <span class="fw-bold text-nowrap">ROLE NAME: </span>
+      <span>{{
+        sessionData?.userData?.role_name?.toLowerCase() === "sportsscientist"
+          ? "SPORTS SCIENTIST"
+          : (sessionData?.userData?.role_name | uppercase)
+      }}</span>
+    </div>
+  </div>
+  <!-- <ng-container *ngIf="activeTab === 1; else disciplines"> -->
+  <div class="container-fluid p-2 border border border-blue">
+    <div class="row bg-blue text-white p-2">
+      <div class="d-flex justify-content-center">
+        <span class="h4 fw-bold m-0 mx-2 text-nowrap" ngbAutoFocus
+          >SELECT APP TO OPEN</span
+        >
+      </div>
+    </div>
+    <div class="row justify-content-center">
+      <ng-container *ngFor="let project of projects">
+        <div class="col-sm-6 col-md-4 p-2" *ngIf="isAppIdExists(project.appId)">
+          <button
+            mat-raised-button
+            class="w-100 h-100 text-center align-middle border border-blue rounded-2 tile"
+            (click)="onTileClick(project.encryptedAppId)"
+          >
+            <img [src]="project.icon" class="tile-img" [alt]="project.name" />
+            <div class="fw-bold text-blue p-2">{{ project.name }}</div>
+          </button>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+  <!-- </ng-container> -->
+  <!-- <ng-template #disciplines>
+    <div class="container-fluid border border-blue p-2">
+      <div class="row h4 fw-bold justify-content-center bg-blue text-white p-2">Disciplines</div>
+    </div>
+  </ng-template> -->
+</div>
+<ng-container *ngIf="loader">
+  <app-loader></app-loader>
+</ng-container>

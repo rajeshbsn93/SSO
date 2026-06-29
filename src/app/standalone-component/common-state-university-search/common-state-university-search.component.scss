@@ -1,0 +1,25 @@
+::ng-deep .custom-input.mat-form-field-disabled.mat-form-field-appearance-fill .mat-form-field-flex{
+    background-color: rgba(0,0,0,.02);
+  }
+  
+  ::ng-deep .mat-option.custom-select-option {
+    position: sticky;
+    top: 0;
+    background-color: #fff;
+    z-index: 9999;
+    border-bottom: 1px solid #1F60AB;
+  }
+  .searchInput {
+    position: relative
+}
+
+.searchInput .form-control {
+    background-color: #f8f8f8;
+    padding-left: 40px
+}
+
+.searchInput .fa-magnifying-glass {
+    position: absolute;
+    left: 12px;
+    top: 11px
+}

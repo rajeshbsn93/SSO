@@ -1,0 +1,93 @@
+.sportScientistSignup {
+  padding: 114px 0 68px;
+  background: url(../../../assets/images/login-bg.jpg) no-repeat center;
+  background-size: cover;
+  color: #707070;
+
+  h1 {
+    color: #707070;
+    font-size: 31px;
+    font-weight: 600;
+    font-family: "lato", sans-serif;
+  }
+
+  .card {
+    padding: 60px 112px;
+    box-shadow: 0 3px 25px #00000021;
+    border-radius: 15px;
+    max-width: 912px;
+    margin: 0 auto;
+  }
+
+  .form-control {
+    border-color: #ececec;
+    height: 50px;
+    outline: none;
+    box-shadow: none;
+
+    &::placeholder {
+      color: #d5d5d5;
+    }
+  }
+}
+
+.inputIcon {
+  position: relative;
+  display: block;
+
+  .form-control {
+    padding-left: 40px;
+  }
+
+  i {
+    position: absolute;
+    top: 17px;
+    left: 15px;
+    color: #d5d5d5;
+  }
+}
+
+.or {
+  position: relative;
+  margin: 20px 0 30px;
+
+  span {
+    background: #fff;
+    position: relative;
+    font-size: 18px;
+    color: #000000;
+    font-weight: bold;
+    padding: 0 10px;
+  }
+
+  &::before {
+    position: absolute;
+    content: "";
+    top: 12px;
+    left: 0;
+    right: 0;
+    border: 1px dashed #c5c5c5;
+  }
+}
+
+::ng-deep .mat-form-field{
+  font-family: 'Lato';
+}
+
+@media(max-width:767.8px){
+  .sportScientistSignup{
+    .card{padding: 20px;}
+  }
+  
+}
+@media(max-width:480px){
+  .sportScientistSignup{
+    h1 {
+      font-size: 25px;
+    }
+    h5 {
+      font-size: 18px;
+    }
+  }
+  
+}

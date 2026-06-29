@@ -1,0 +1,58 @@
+:host {
+  ::ng-deep .row {
+    --bs-gutter-x: 0;
+  }
+}
+
+:host .tile-img {
+  height: 90px;
+  aspect-ratio: 4/3;
+  padding: 8px;
+}
+
+:host .atium-img {
+  aspect-ratio: 1/1;
+  padding: 14px;
+}
+
+:host .tile {
+  background-color: white;
+  outline: none;
+  cursor: pointer;
+}
+
+:host .user-img {
+  height: 150px;
+  width: 150px;
+  border: 1px solid #eeeeee;
+  border-radius: 100%;
+}
+
+:host .mat-tab-nav-bar {
+  border-bottom: 0;
+}
+
+:host ::ng-deep .mat-raised-button {
+  white-space: initial;
+  line-height: 20px;
+
+  &.cdk-keyboard-focused,
+  &.cdk-program-focused {
+    box-shadow: 0 0 0 0.2rem rgb(31, 96, 171, 0.5);
+    .mat-button-focus-overlay {
+      opacity: 0 !important;
+    }
+  }
+}
+
+:host .btn-blue.bg-danger {
+  // border: 2px solid rgb(255, 132, 132);
+  &:hover, &:focus-visible {
+    background-color: #d51628 !important;
+    // border: 2px solid rgb(255, 111, 111);
+  }
+}
+
+:host .bg-danger {
+  background-color: rgba(var(--bs-danger-rgb),var(--bs-bg-opacity))!important;
+}

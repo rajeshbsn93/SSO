@@ -1,0 +1,738 @@
+<div class="academySignup">
+  <div class="container">
+      <div class="card border-0">
+          <div class="text-center mb-3 mb-md-4">
+              <h1 class="mb-lg-3">Registration Form of Nodal Officer</h1>
+              <!-- <h5>Welcome ! Please register to your account.</h5> -->
+          </div>
+          <form [formGroup]="cdmForm" autocomplete="off">
+              <div class="row justify-content-center align-items-center   mb-3">
+                  <div class="col-auto">
+                      <div class="profile-image-competetion-registration">
+                        <ng-container *ngIf="!hideProfileUpload; else hideProfile">
+                          <i (click)="uploadImage.click()">
+                              <ng-container *ngIf="profilePicUrl; else demoProfilePic">
+                                  <img [src]="profilePicUrl" class="img-fluid" alt="profile photo">
+                              </ng-container>
+                              <ng-template #demoProfilePic>
+                                  <img src="assets/images/placeholderProfile.png" class="img-fluid" alt="">
+                              </ng-template>
+                              <i class="fa-solid fa-plus profile-plus">
+                                  <input type="file" class="form-control"  #uploadImage [hidden]="true"
+                                      accept=".png, .jpg, .jpeg" (change)="uploadDocument(uploadImage.files,'header_image')">
+                              </i>
+                          </i>
+                        </ng-container>
+                        <ng-template #hideProfile>
+                            <img [src]="profilePicUrl" class="img-fluid" alt="profile photo">
+                        </ng-template> 
+                      </div>
+                      <div *ngIf="cdmForm.get('header_image')?.touched && cdmForm.get('header_image')?.value==''">
+                          <div class="me-2 text-danger">Image Required</div>
+                        </div>
+                  </div>
+              </div>
+
+              <div class="row mt-3">
+                  <div class="col-12 mb-2">
+                      <h3 class="blue-heading text-uppercase">Personal Information</h3>
+                  </div>
+                  <div class="col-sm-6 mb-3">
+                      <span class="inputIcon">
+                          <input formControlName="_name" maxlength="255" type="text" class="form-control"
+                              placeholder="Enter Full Name*" minlength="1" Onlystring />
+                      </span>
+
+
+                      <div
+                          *ngIf="cdmForm.get('_name')?.touched && cdmForm.get('_name')?.errors?.['required']">
+                          <div class="me-2 text-danger">Name Required</div>
+                      </div>
+
+                      <div
+                          *ngIf="cdmForm.get('_name')?.touched && ( cdmForm.get('_name')?.errors?.['minlength'] || cdmForm.get('_name')?.errors?.['maxlength'])">
+                          <div class="me-2 text-danger">Enter Valid Name Required</div>
+                      </div>
+
+                  </div>
+                  <div class="col-sm-6 mb-3">
+                      <span class="inputIcon">
+                          <input formControlName="father_name" type="text" class="form-control"
+                              placeholder="Enter Father's Name*" minlength="1" maxlength="255" Onlystring />
+                      </span>
+
+                      <div
+                          *ngIf="cdmForm.get('father_name')?.touched && cdmForm.get('father_name')?.errors?.['required']">
+                          <div class="me-2 text-danger">Father Name Required</div>
+                      </div>
+                      <div
+                          *ngIf="cdmForm.get('father_name')?.touched && (cdmForm.get('father_name')?.errors?.['minlength'] || cdmForm.get('father_name')?.errors?.['maxlength'])">
+                          <div class="me-2 text-danger">Enter Valid Father Name Required</div>
+                      </div>
+                  </div>
+                  <div class="col-sm-6 mb-3">
+                      <span class="inputIcon">
+
+                          <input formControlName="mother_name" type="text" class="form-control"
+                              placeholder="Enter Mother's Name*" minlength="1" maxlength="255" Onlystring />
+                      </span>
+
+                      <div
+                          *ngIf="cdmForm.get('mother_name')?.touched && cdmForm.get('mother_name')?.errors?.['required']">
+                          <div class="me-2 text-danger">Mother Name Required</div>
+                      </div>
+                      <div
+                          *ngIf="cdmForm.get('mother_name')?.touched && (cdmForm.get('mother_name')?.errors?.['minlength'] || cdmForm.get('mother_name')?.errors?.['maxlength'])">
+                          <div class="me-2 text-danger">Enter Valid Mother Name Required</div>
+                      </div>
+                  </div>
+                  <div class="col-sm-6 mb-3">
+                      <span class="inputIcon">
+                          <!-- <input type="date" class="form-control"   placeholder="Select Date of Birth" formControlName="dob" > -->
+                          <!-- <input formControlName="date_of_birth" type="date" class="form-control"
+                              placeholder="Select Date of Birth"> -->
+                          <mat-form-field appearance="fill" class="w-100" name="date_of_birth" 
+                              (click)="datePicker.open()" (keypress)="false" [floatLabel]="'never'" >
+                              <!-- <mat-label>Date of Birth</mat-label> -->
+                              <input matInput [matDatepicker]="datePicker" placeholder="Date of Birth*" formControlName="date_of_birth" (dateChange)="calculateDob()" [max]="toDate">
+                              <mat-datepicker-toggle matSuffix [for]="datePicker"></mat-datepicker-toggle>
+                              <mat-datepicker #datePicker></mat-datepicker>
+                          </mat-form-field>
+                      </span>
+                      <div
+                          *ngIf="cdmForm.get('date_of_birth')?.touched && cdmForm.get('date_of_birth')?.errors?.['required']">
+                          <div class="me-2 text-danger">DOB Required</div>
+                      </div>
+
+                  </div>
+                  <div class="col-sm-6 mb-3">
+                      <span class="inputIcon">
+
+                          <input formControlName="age" type="text" class="form-control" placeholder="Enter Age*"
+                              minlength="2" maxlength="2" appOnlyNumeric [attr.disabled]="true" />
+                      </span>
+
+                      <div *ngIf="cdmForm.get('age')?.touched && cdmForm.get('age')?.errors?.['required']">
+                          <div class="me-2 text-danger">Age Required</div>
+                      </div>
+                      <div
+                          *ngIf="cdmForm.get('age')?.touched && (cdmForm.get('age')?.errors?.['minlength'] || cdmForm.get('age')?.errors?.['maxlength'])">
+                          <div class="me-2 text-danger">Valid Age Required</div>
+                      </div>
+                  </div>
+
+
+                  <div class="col-sm-6 mb-3">
+                      <span class="inputIcon">
+                          <select formControlName="gender" class="form-select" placeholder="Select Gender">
+                              <option value="" selected="selected">Select Gender*</option>
+                              <option value="M">Male</option>
+                              <option value="F">Female</option>
+                          </select>
+                      </span>
+                      <div
+                          *ngIf="cdmForm.get('gender')?.touched && cdmForm.get('gender')?.errors?.['required']">
+                          <div class="me-2 text-danger">Gender Required</div>
+                      </div>
+                  </div>
+
+                  <div class="col-12 mb-3">
+                    <hr/>
+                    <h3 class="blue-heading text-uppercase">User Credentials</h3>
+                  </div>
+                  <div class="col-sm-6 mb-3">
+                      <span class="inputIcon">
+                          <input formControlName="user_name" type="text" class="form-control"
+                              placeholder="Enter Username*" minlength="1" maxlength="255" appAlphanumericSpecial autocomplete="off"
+                              aria-autocomplete="none" >
+                      </span>
+                      <div
+                          *ngIf="cdmForm.get('user_name')?.touched && cdmForm.get('user_name')?.errors?.['required']">
+                          <div class="me-2 text-danger">User Name Required</div>
+                      </div>
+
+                      <div
+                          *ngIf="cdmForm.get('user_name')?.touched && (cdmForm.get('user_name')?.errors?.['minlength'] || cdmForm.get('user_name')?.errors?.['maxlength'])">
+                          <div class="me-2 text-danger">Enter Valid username</div>
+                      </div>
+                  </div>
+                  <div class="col-sm-6 mb-3">
+
+                      <mat-form-field appearance="fill" class="w-100" [floatLabel]="'never'">
+                          <!-- <mat-label>Password</mat-label> -->
+                          <input matInput [type]="hide ? 'password' : 'text'" formControlName="password"
+                              autocomplete="off"   minlength="8" maxlength="15" placeholder="Password*" onlyPassword>
+                          <button mat-icon-button matSuffix (click)="hide = !hide" [attr.aria-label]="'Hide password'"
+                              [attr.aria-pressed]="hide">
+                              <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+                          </button>
+                      </mat-form-field>
+                      <div *ngIf="f['password'].touched &&  f['password'].invalid" class="text-danger">
+                          <div *ngIf="f['password'].errors && f['password'].errors['required']">
+                              Password is Required
+                          </div>
+
+                          <small
+                          *ngIf="cdmForm.get('password')?.errors && cdmForm.get('password')?.errors?.['pattern'] ">
+                          Minimum eight characters, at least one uppercase letter, one lowercase letter, 
+                              one number and one special character</small>
+                    
+                        </div>
+
+                  </div>
+
+                  <div class="col-sm-6 mb-3">
+                      <mat-form-field appearance="fill" class="w-100" [floatLabel]="'never'">
+                          <!-- <mat-label>Confirm Password</mat-label> -->
+                          <input matInput [type]="hide1 ? 'password' : 'text'" formControlName="confirm_password" minlength="8" maxlength="15" placeholder="Confirm Password" onlyPassword>
+                          <button mat-icon-button matSuffix (click)="hide1 = !hide1" 
+                              [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide1">
+                              <mat-icon>{{hide1 ? 'visibility_off' : 'visibility'}}</mat-icon>
+                          </button>
+                      </mat-form-field>
+
+                      <div class="text-danger"
+                          *ngIf="cdmForm.get('password')?.touched && (cdmForm.controls['password'].value)!=(cdmForm.controls['confirm_password'].value)">
+                          Confirm Password and New Password Must Be Same
+                      </div>
+              
+                  </div>
+
+                  <div class="col-sm-12">
+                    <hr>
+                    <p class="mb-2"><strong>Are you registering for</strong></p>
+                  </div>
+                  <app-common-state-university-search></app-common-state-university-search>
+
+
+                  <div class="col-12 my-2">
+                    <hr/>
+                      <!-- <h3 class="dark-heading-h3">Sizes (Track Suit/Tshirt/Pant)</h3> -->
+                      <h3 class="blue-heading text-uppercase">Sizes (Track Suit/Tshirt/Pant)</h3>
+                  </div>
+                  <div class="col-md-4 col-12 mb-3">
+                      <span class="inputIcon">
+                          <select formControlName="track_suit_size" class="form-select">
+                              <option value="" selected="selected">Track Suit Select Size*</option>
+                              <option *ngFor="let size of shirtSizelist" [value]="size.value">{{size.text}}</option>
+                          </select>
+                      </span>
+                      <div
+                          *ngIf="cdmForm.get('track_suit_size')?.touched && cdmForm.get('track_suit_size')?.errors?.['required']">
+                          <div class="me-2 text-danger">Suit Size Required</div>
+                      </div>
+                  </div>
+
+                  <div class="col-md-4 col-12 mb-3">
+                      <span class="inputIcon">
+                          <select formControlName="shirt_size" class="form-select">
+                              <option value="" selected="selected">T-shirt Select Size*</option>
+                              <option *ngFor="let size of shirtSizelist" [value]="size.value">{{size.text}}</option>
+                          </select>
+                      </span>
+                      <div
+                          *ngIf="cdmForm.get('shirt_size')?.touched && cdmForm.get('shirt_size')?.errors?.['required']">
+                          <div class="me-2 text-danger">Shirt Size Required</div>
+                      </div>
+                  </div>
+                  <div class="col-md-4 col-12 mb-3">
+                      <span class="inputIcon">
+                          <select formControlName="pant_size" class="form-select">
+                              <option value="" selected="selected">Pant Select Size*</option>
+                              <option *ngFor="let pantSize of pantSizeList" [value]="pantSize.value">{{pantSize.text}}
+                              </option>
+                          </select>
+                      </span>
+                      <div
+                          *ngIf="cdmForm.get('pant_size')?.touched && cdmForm.get('pant_size')?.errors?.['required']">
+                          <div class="me-2 text-danger">Pant Size Required</div>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="row">
+                <div class="col-12 mb-3">
+                    <hr/>
+                    <h3 class="blue-heading text-uppercase">Contact Information</h3>
+                </div>
+                <div class="col-sm-6 mb-3">
+
+                    <span class="inputIcon">
+                        <input formControlName="mob_number" type="text" maxlength="10" #mobile class="form-control"
+                            placeholder="Enter Mobile No.*" minlength="10" maxlength="10" appMobileNumber />
+                    </span>
+                    <div
+                        *ngIf="cdmForm.get('mob_number')?.touched && cdmForm.get('mob_number')?.errors?.['required']">
+
+
+                    </div>
+                    <div *ngIf="cdmForm.get('mob_number')?.touched &&  cdmForm.get('mob_number')?.invalid"
+                        class="text-danger">
+                        <div
+                            *ngIf="cdmForm.get('mob_number')?.touched && cdmForm.get('mob_number')?.errors?.['required']">
+                            Mobile Required
+                        </div>
+                        <small
+                            *ngIf="cdmForm.get('mob_number')?.errors && (cdmForm.get('mob_number')?.errors?.['minlength'] || cdmForm.get('mob_number')?.errors?.['maxlength'])">
+                            Invalid Mobile</small>
+                    </div>
+                </div>
+                <div class="col-sm-6 mb-3">
+                    <span class="inputIcon">
+                        <input formControlName="alt_mob_number" type="text" class="form-control"
+                            placeholder="Enter Alternate Mobile No." minlength="10" maxlength="10" appMobileNumber
+                            />
+                    </span>
+
+                    <div *ngIf="cdmForm.get('alt_mob_number')?.touched &&  cdmForm.get('alt_mob_number')?.invalid"
+                        class="text-danger">
+                        <small
+                            *ngIf="(cdmForm.get('alt_mob_number')?.errors?.['minlength'] || cdmForm.get('alt_mob_number')?.errors?.['maxlength'])">
+                            Invalid Mobile</small>
+                    </div>
+                </div>
+                <div class="col-sm-6 mb-3">
+                    <span class="inputIcon">
+                        <input type="email" formControlName="email" #email class="form-control"
+                            placeholder="Enter Email Id*" minlength="5" maxlength="100" appEmail />
+                    </span>
+                    <div *ngIf="cdmForm.controls['email'].touched &&  cdmForm.controls['email'].invalid"
+                        class="text-danger">
+                        <div
+                            *ngIf="cdmForm.controls['email'].errors && cdmForm.controls['email'].errors['required']">
+                            Email Required
+                        </div>
+                        <small
+                            *ngIf="cdmForm.controls['email'].errors && (cdmForm.controls['email'].errors['minlength'] || cdmForm.controls['email'].errors['maxlength'])">
+                            Invalid Email</small>
+                    </div>
+                </div>
+                <div class="col-sm-6 mb-3">
+                    <span class="inputIcon">
+                        <input type="email" formControlName="alt_email" class="form-control"
+                            placeholder="Enter Alternate Email Id" minlength="5" maxlength="100" appEmail />
+                    </span>
+
+
+                    <div *ngIf="cdmForm.controls['alt_email'].touched && ( cdmForm.get('alt_email')?.errors?.['minlength']  ||  cdmForm.get('alt_email')?.errors?.['maxlength'])"
+                        class="text-danger">
+                        Invalid Email
+                    </div>
+                </div>
+                <div class="col-12 mb-3">
+                    <span class="inputIcon">
+                        <input type="text" formControlName="address1" class="form-control"
+                            placeholder="Enter Communication Address Line 1*" minlength="1" maxlength="255"
+                            appAlphanumericSpecial (keydown)="onKeyDown($event)"/>
+                    </span>
+                    <div
+                        *ngIf="cdmForm.get('address1')?.touched && cdmForm.get('address1')?.errors?.['required']">
+                        <div class="me-2 text-danger">Communication Address Required</div>
+                    </div>
+                    <div
+                        *ngIf="cdmForm.get('address1')?.touched && (cdmForm.get('address1')?.errors?.['minlength'] || cdmForm.get('address1')?.errors?.['maxlength'])">
+                        <div class="me-2 text-danger">Enter Valid Address</div>
+                    </div>
+                </div>
+
+                <div class="col-12 mb-3">
+                    <span class="inputIcon">
+                        <input type="text" formControlName="address2" class="form-control"
+                            placeholder="Enter Communication Address Line 2" minlength="1"  maxlength="255"
+                            appAlphanumericSpecial (keydown)="onKeyDown($event)"/>
+                    </span>
+
+                    <div
+                        *ngIf="cdmForm.get('address2')?.touched && (cdmForm.get('address2')?.errors?.['minlength'] || cdmForm.get('address2')?.errors?.['maxlength'])">
+                        <div class="me-2 text-danger">Enter Valid Address</div>
+                    </div>
+                </div>
+
+
+                <div class="col-6 mb-3">
+                    <span class="inputIcon">
+
+                        <select formControlName="state" class="form-select"
+                            (change)="changeState('contact');getCity($event,'contact');getDistrict($event,'contact')">
+                            <option value="">Select State*</option>
+                            <option *ngFor="let state of stateList" [value]="state?.state_id" >{{state?.state_name}}
+                            </option>
+                        </select>
+                    </span>
+                    <div *ngIf="f['state'].touched && f['state'].invalid" class="text-danger">
+                        <div *ngIf="f['state'].errors && f['state'].errors['required']">
+                            State Required
+                        </div>
+                        <div *ngIf="f['state']!.hasError('state')">Invalid State</div>
+                    </div>
+
+                </div>
+                <div class="col-6 mb-3">
+                    <span class="inputIcon">
+
+                        <select formControlName="district" class="form-select" aria-placeholder="District"
+                            (change)="changeDistrict('contact');getBlockList($event,'contact')">
+                            <option value="">Select District*</option>
+                            <option *ngFor="let district of districtList" [value]="district?.districtId">
+                                {{district?.district_Name}}</option>
+                        </select>
+                    </span>
+                    <div *ngIf="f['district'].touched && f['district'].invalid" class="text-danger">
+                        <div *ngIf="f['district'].errors && f['district'].errors['required']">
+                            District Required
+                        </div>
+                        <div *ngIf="f['district']!.hasError('state')">Invalid District</div>
+                    </div>
+
+                </div>                
+
+
+                <div class="col-4 mb-3">
+                    <span class="inputIcon">
+                        <select (change)="changeBlockPinCityCommon()" formControlName="block" class="form-select" aria-placeholder="Taluka">
+                            <option value="">Select Block</option>
+                            <option *ngFor="let block of blockList" [value]="block?.blockId">{{block?.block_Name}}
+                            </option>
+                        </select>
+                    </span>
+
+
+                    <div *ngIf="f['block'].touched && f['block'].invalid" class="text-danger">
+                        <!-- <div *ngIf="f['block'].errors && f['block'].errors['required']">
+                            Block Required
+                        </div> -->
+                        <div *ngIf="f['block']!.hasError('block')">Invalid Block</div>
+                    </div>
+
+                </div>
+
+                <div class="col-4 mb-3">
+                    <span class="inputIcon">
+
+                        <select (change)="changeBlockPinCityCommon()" formControlName="city" class="form-select" aria-placeholder="City">
+                            <option value="">Select City*</option>
+                            <option *ngFor="let city of cityList" [value]="city?.id">{{city?.city_name}}</option>
+                        </select>
+                    </span>
+                    <div *ngIf="f['city'].touched && f['city'].invalid" class="text-danger">
+                        <div *ngIf="f['city'].errors && f['city'].errors['required']">
+                            City Required
+                        </div>
+                        <div *ngIf="f['city']!.hasError('city')">City Required</div>
+                    </div>
+
+
+                </div>
+
+                <div class="col-4 mb-3">
+                    <span class="inputIcon">
+                        <select (change)="changeBlockPinCityCommon()" formControlName="pin_code" class="form-select" aria-placeholder="Taluka">
+                            <option value="">Select Pincode*</option>
+                            <option *ngFor="let pin of pinCode" [value]="pin?.pinCodeId">{{pin?.pinCode}}</option>
+                        </select>
+                    </span>
+
+
+                    <div *ngIf="f['pin_code'].touched && f['pin_code'].invalid" class="text-danger">
+                        <div *ngIf="f['pin_code'].errors && f['pin_code'].errors['required']">
+                            Pincode Required
+                        </div>
+                        <div *ngIf="f['pin_code']!.hasError('pin_code')">Invalid Pincode</div>
+                    </div>
+
+                </div>
+
+
+
+                <div class="col-12 mb-3">
+                    <span class="inputIcon">
+                        <span class="dark-heading-h3">Permanent Address:</span> <span class="text-primary ms-1">Same
+                            as Above <mat-checkbox class="example-margin ms-1" formControlName="sameAs"
+                                (change)="toggle($event)" [disabled]="updateFieldStatus()"></mat-checkbox></span>
+                    </span>
+                </div>
+                <div class="col-12 mb-3">
+                    <span class="inputIcon">
+                        <input type="text" formControlName="comp_address1" class="form-control"
+                            placeholder="Enter Permanent Address Line 1*" minlength="1" maxlength="255"
+                            appAlphanumericSpecial  [attr.disabled]="cdmForm.get('sameAs').value ? true: null" />
+                    </span>
+                    <!-- <div
+                        *ngIf="cdmForm.get('comp_address1')?.touched && cdmForm.get('comp_address1')?.errors?.['required']">
+                        <div class="me-2 text-danger">Permanent Address Required</div>
+                    </div> -->
+                    <div
+                        *ngIf="cdmForm.get('comp_address1')?.touched && ( cdmForm.get('comp_address1')?.errors?.['minlength'] || cdmForm.get('comp_address1')?.errors?.['maxlength'] ||  cdmForm.get('comp_address1')?.errors?.['required'])">
+                        <div class="me-2 text-danger">Permanent Address Required</div>
+                    </div>
+                </div>
+                <div class="col-12 mb-3">
+                    <span class="inputIcon">
+                        <input type="text" class="form-control" formControlName="comp_address2"
+                            placeholder="Enter Permanent Address Line 2"  maxlength="255"
+                            appAlphanumericSpecial  [attr.disabled]="cdmForm.get('sameAs').value ? true: null"  />
+                    </span>
+                    <div
+                        *ngIf="cdmForm.get('comp_address2')?.touched && ( cdmForm.get('comp_address2')?.errors?.['minlength'] || cdmForm.get('comp_address2')?.errors?.['maxlength'])">
+                        <div class="me-2 text-danger">Permanent Address Required</div>
+                    </div>
+                </div>
+
+                <div class="col-6 mb-3">
+                    <span class="inputIcon">
+
+                        <select formControlName="comp_state" class="form-select"
+                            (change)="changeState('permanent');getCity($event,'permanent');getDistrict($event,'permanent')"
+                            [attr.disabled]="cdmForm.get('sameAs').value ? true: null" >
+                            <option value="">Select State*</option>
+                            <option *ngFor="let state of stateList" [value]="state?.state_id">{{state?.state_name}}
+                            </option>
+                        </select>
+                    </span>
+                    <div *ngIf="f['comp_state'].touched && f['comp_state'].invalid" class="text-danger">
+                        <div *ngIf="f['comp_state'].errors && f['comp_state'].errors['required']">
+                            State Required
+                        </div>
+                        <div *ngIf="f['comp_state']!.hasError('comp_state')">Invalid State</div>
+                    </div>
+
+                </div>
+                <div class="col-6 mb-3">
+                    <span class="inputIcon">
+
+                        <select class="form-select" formControlName="comp_district" aria-placeholder="District"
+                            (change)="changeDistrict('permanent');getBlockList($event,'permanent')"  [attr.disabled]="cdmForm.get('sameAs').value ? true: null" >
+                            <option value="">Select District*</option>
+                            <option *ngFor="let district of permanentDistrictList" [value]="district?.districtId">
+                                {{district?.district_Name}}</option>
+                        </select>
+                    </span>
+                    <div *ngIf="f['comp_district'].touched && f['comp_district'].invalid" class="text-danger">
+                        <div *ngIf="f['comp_district'].errors && f['comp_district'].errors['required']">
+                            District Required
+                        </div>
+                        <div *ngIf="f['comp_district']!.hasError('state')">Invalid District</div>
+                    </div>
+
+
+                </div>
+
+                <div class="col-sm-4 mb-3">
+                    <span class="inputIcon">
+                        <select formControlName="comp_block" class="form-select" aria-placeholder="Taluka"
+                         [attr.disabled]="cdmForm.get('sameAs').value ? true: null" >
+                            <option value="">Select Block</option>
+                            <option *ngFor="let block of permanentBlockList" [value]="block?.blockId">
+                                {{block?.block_Name}}</option>
+                        </select>
+                    </span>
+
+                    <div *ngIf="f['comp_block'].touched && f['comp_block'].invalid" class="text-danger">
+                        <!-- <div *ngIf="f['comp_block'].errors && f['comp_block'].errors['required']">
+                            Block Required
+                        </div> -->
+                        <div *ngIf="f['comp_block']!.hasError('comp_block')">Invalid Block</div>
+                    </div>
+
+
+                </div>
+
+                <div class="col-sm-4 mb-3">
+                    <span class="inputIcon">
+
+                        <select class="form-select" formControlName="comp_city" aria-placeholder="City"
+                         [attr.disabled]="cdmForm.get('sameAs').value ? true: null" >
+                            <option value="">Select City*</option>
+                            <option *ngFor="let city of permanentCityList" [value]="city?.id">{{city?.city_name}}
+                            </option>
+                        </select>
+                    </span>
+                    <div *ngIf="f['comp_city'].touched && f['comp_city'].invalid" class="text-danger">
+                        <div *ngIf="f['comp_city'].errors && f['comp_city'].errors['required']">
+                            City Required
+                        </div>
+                        <div *ngIf="f['comp_city']!.hasError('comp_city')">City Required</div>
+                    </div>
+
+                </div>
+
+                <div class="col-4 mb-3">
+                    <span class="inputIcon">
+                        <select formControlName="comp_pin_code" class="form-select" aria-placeholder="Taluka"
+                         [attr.disabled]="cdmForm.get('sameAs').value ? true: null"  >
+                            <option value="">Select Pincode*</option>
+                            <option *ngFor="let pin of permanent_pincode" [value]="pin?.pinCodeId">{{pin?.pinCode}}
+                            </option>
+                        </select>
+                    </span>
+
+
+                    <div *ngIf="f['comp_pin_code'].touched && f['comp_pin_code'].invalid" class="text-danger">
+                        <div *ngIf="f['comp_pin_code'].errors && f['comp_pin_code'].errors['required']">
+                            Pincode Required
+                        </div>
+                        <div *ngIf="f['comp_pin_code']!.hasError('comp_pin_code')">Invalid Pincode</div>
+                    </div>
+
+                </div>
+
+                  <div class="col-12 mb-3">
+                    <hr/>
+                      <h3 class="blue-heading text-uppercase">Additional Information & Documents</h3>
+                  </div>
+                  <!-- <div class="col-sm-6 mb-3">
+                      <span class="inputIconAdhar">
+                          <input formControlName="adhaar_card" [type]="isAdhar ? 'password' : 'text'" class="form-control"
+                              placeholder="Enter Aadhar Card Number*" minlength="12" maxlength="12" appOnlyNumeric/>
+                      <button mat-icon-button matSuffix (click)="isAdhar = !isAdhar" [attr.aria-label]="'Hide aadhar'" [attr.aria-pressed]="isAdhar">
+                            <mat-icon>{{isAdhar ? 'visibility_off' : 'visibility'}}</mat-icon>
+                        </button>
+                            </span>
+                      <div *ngIf="cdmForm.get('adhaar_card')?.touched &&  cdmForm.get('adhaar_card')?.invalid"
+                          class="text-danger">
+                          <div
+                              *ngIf="cdmForm.get('adhaar_card')?.errors && cdmForm.get('adhaar_card')?.errors?.['required']">
+                              Aadhar Card Required
+                          </div>
+                          <small
+                              *ngIf="cdmForm.get('adhaar_card')?.errors && (cdmForm.get('adhaar_card')?.errors?.['minlength'] || cdmForm.get('adhaar_card')?.errors?.['maxlength'])">
+                              Invalid Aadhar Card</small>
+                      </div>
+
+                  </div> -->
+
+                  <!-- <div class="col-sm-6 mb-3">
+                      <span class="inputIcon">
+                          <input type="text" formControlName="passport" #panCard class="form-control"
+                              (input)="panCard.value = panCard.value.toUpperCase()"
+                              placeholder="Enter Passport Number" appAlphanumericSpecial/>
+                      </span>
+                  </div> -->
+
+                  <div class="col-lg-6 col-md-12 col-12 mb-3">
+                      <h3 class="dark-heading-h3 mb-2">Copy of Service Identity Proof:*</h3>
+                      <div class="d-flex align-items-start" [ngClass]="{ 'flex-column':cdmForm.get('IdentityProof')?.value != 'yes'}">
+                          <div class="d-flex radio-container justify-content-center align-items-center">
+                              <div class="form-check me-3">
+                                  <input class="form-check-input" type="radio" value="yes" name="flexRadioDefault"
+                                      id="identity_one" (click)="UpdateIdentity($event,'identity')">
+                                  <label class="form-check-label" for="flexRadioDefault">
+                                      Yes
+                                  </label>
+                              </div>
+                              <div class="form-check">
+                                  <input class="form-check-input" type="radio" name="flexRadioDefault" value="no"
+                                      id="identity_two"   (click)="UpdateIdentity($event,'identity')">
+                                  <label class="form-check-label" for="flexRadioDefault">
+                                      No
+                                  </label>
+                              </div>
+                          </div>
+                          <div *ngIf="cdmForm.get('IdentityProof')?.touched &&  cdmForm.get('IdentityProof')?.invalid"
+                          class="text-danger">
+                              <div
+                                  *ngIf="cdmForm.get('IdentityProof')?.errors && cdmForm.get('IdentityProof')?.errors?.['required']">
+                                Select Copy of Service Identity Proof 
+                              </div>
+                      
+                          </div>
+
+                         
+
+
+                          <ng-container *ngIf="cdmForm.get('IdentityProof')?.value == 'yes'">
+                              <div class="w-100">
+                          <div class="form-floating  position-relative  ms-2" >
+
+                              <div
+                                  class="inputFileUpload-wraper border rounded-1 p-2 d-flex flex-lg-row flex-column align-items-center justify-content-lg-between justify-content-md-center ">
+                                  <div class="upload-button-text"></div>
+                                  <div class="d-flex align-items-center ">
+                                      <div class="inputfileLevel d-flex align-items-center position-relative ">
+                                          <span class="text-uppercase uploadLevel ">Upload</span>
+                                          <input  class="inputUpload" type="file"
+                                              #documentFileInput (change)="uploadDocument(documentFileInput.files,'identity')"
+                                              accept=".gif, .jpg, .jpeg, .png, .xls, .xlsx, .doc, .docx">
+                                          <!-- <input type="hidden"  > -->
+                                      </div>
+                                      <a class="ms-2 eyeIcon" [href]="basePath + cdmForm?.get('identityFile')?.value" target="_blank" *ngIf="cdmForm?.get('identityFile')?.value != '' &&  cdmForm?.get('identityFile')?.value != null">
+                                          <mat-icon>remove_red_eye</mat-icon>
+                                      </a>
+                                  </div>
+                              </div>
+                          </div>
+
+                          <div *ngIf="cdmForm.get('IdentityProof')?.value === 'yes' && cdmForm.get('identityFile')?.value == ''"
+                              class="text-danger">
+                              <span>
+                              Required
+                          </span>
+                          </div>
+                          </div>
+                      </ng-container> 
+
+                      </div>
+                  </div>                 
+
+                  <div class="col-12 mb-3">
+                      <div class="form-floating  position-relative mt-2">
+
+                          <div
+                              class="inputFileUpload-wraper border rounded-1 p-2 d-flex flex-lg-row flex-column align-items-center justify-content-lg-between justify-content-md-center ">
+                              <div class="upload-button-text ">
+                                  Select Document to Upload(Passport/Voter ID)*
+                              </div>
+                              <div class="d-flex align-items-center ">
+                                  <div class="inputfileLevel d-flex align-items-center position-relative ">
+                                      <span class="text-uppercase uploadLevel ">Upload</span>
+                                      <input class="inputUpload" type="file" #documentFileInput
+                                          (change)="uploadDocument(documentFileInput.files,'aadhar')"
+                                          accept=".gif, .jpg, .jpeg, .png, .xls, .xlsx, .doc, .docx">
+                                      <!-- <input type="hidden"  > -->
+                                  </div>
+                                  
+                                  <a class="ms-2 eyeIcon" [href]="basePath + cdmForm?.get('fileDocument')?.value" target="_blank" *ngIf="cdmForm?.get('fileDocument')?.value != '' && cdmForm?.get('fileDocument')?.value != null">
+                                      <mat-icon>remove_red_eye</mat-icon>
+                                  </a>
+
+          
+                              </div>
+                          </div>
+
+                          <div *ngIf="cdmForm.get('fileDocument')?.touched && cdmForm.get('fileDocument')?.value==''">
+                              <div class="me-2 text-danger">Document Required</div>
+                            </div>
+                      </div>
+                  </div>
+
+                  <div class="col-12 mb-3">
+                      <span class="inputIcon">
+                          <input type="checkbox" #termsTick class="me-2 form-check-input" formControlName="terms_condition"> By clicking Submit ,you
+                          agree to <span class="text-primary ms-1">Terms and Conditions </span>
+                      </span>
+                  </div>
+                  <div class="col-sm-12 mb-3">
+                      <ng-container *ngIf="cdmForm?.get('terms_condition')?.value != true">
+                          <button type="submit" class="btn btn-blue w-100 " disabled>VERIFY OTP</button>
+
+                      </ng-container>
+                      <ng-container *ngIf="cdmForm?.get('terms_condition')?.value == true">
+                     
+                      <button type="submit" (click)="verifyMobileEmail()" class="btn btn-blue w-100 "  >VERIFY OTP</button>
+                      
+                  </ng-container>
+                  <!-- <button type="submit" (click)=" resetForm()" class="btn btn-blue w-100 "  >Reset</button> -->
+                 
+                  </div>
+              </div>
+          </form>
+      </div>
+  </div>
+</div>
+<app-loader *ngIf="mainLoader"></app-loader>
+
+
+<!-- <app-loader *ngIf="mainLoader"></app-loader>
+<app-loader *ngIf="mainLoader1"></app-loader>
+<app-loader *ngIf="mainLoader2"></app-loader>
+<app-loader *ngIf="mainLoader3"></app-loader> -->

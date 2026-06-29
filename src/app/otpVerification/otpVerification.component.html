@@ -1,0 +1,78 @@
+
+<mat-dialog-content class="mat-typography">
+  <div class="modal-header d-block">
+    <div class="text-end">
+      <button
+        type="button"
+        class="btn-close"
+        aria-label="Close"
+        mat-dialog-close=true
+        (click)="stopCounter()"
+      ></button>
+    </div>
+    <h4 class="modal-title text-center">Confirm OTP</h4>
+  </div>
+  <hr>
+  <div class="modal-body">
+    <p class="text-center text-success otp-heading">OTP sent successfully.</p>
+    <form [formGroup]="otpVerifyForm" (ngSubmit)="otpVerify()">
+      <div class="mb-3">
+        <input
+          type="text" [readOnly]="true"
+          class="form-control"
+          value="{{dataFromRegistration.data}}"
+          readonly
+        />
+        <!-- <input
+          type="text" [readOnly]="true"
+          class="form-control"
+          value="sdfvsd"
+          readonly
+        /> -->
+      </div>
+      <div class="mb-3">
+        <input
+          type="text"
+          class="form-control"
+          [maxlength]="6"
+          formControlName="otp"
+          placeholder="Please Enter OTP"
+          required
+        /> 
+      </div>
+      <div class="text-center mb-3">
+        <button
+          type="submit"
+          [disabled]="!otpVerifyForm.valid"
+          class="btn btn-blue px-4 w-100"
+        >
+          CONFIRM OTP
+        </button>
+      </div>
+      <p class="text-center resend-otp">
+        Haven't received OTP?
+        <button class="btn btn-blue mx-2 border-0"
+          href="javascript:void(0)"
+          [disabled]="!resendOtpButton"
+          (click)="resendOtp()"
+        >
+          Resend OTP
+        </button>
+        <ng-container *ngIf="counter!=0">
+
+          {{ counter }} sec &#9202;
+        </ng-container>
+      </p>
+      <hr />
+      <div class="text-center footer-heading mt-3">
+        <small
+          ><strong>Note:</strong> Your One Time Password(OTP) is confidential.
+          Please do not share it with anyone via e-mail, phone or any other
+          medium.</small
+        >
+      </div>
+    </form>
+  </div>
+</mat-dialog-content>
+
+<app-loader *ngIf="loaderMain"></app-loader>

@@ -1,0 +1,111 @@
+<div class="coachSignup">
+    <div class="container">
+        <div class="card border-0">
+            <div class="text-center mb-3 mb-md-4">
+                <h1 class="mb-lg-3">Coach Registration</h1>
+                <h5>Welcome ! Please register to your account.</h5>
+            </div>
+            <form [formGroup]="coachSignUpMobileForm" (ngSubmit)="coachSignUpMobile()">
+              <div class="row">
+                  <div class="col-sm-12 mb-3">
+                      <span class="inputIcon">
+                        <input 
+                            type="text" 
+                            name="email" 
+                            class="form-control" 
+                            placeholder="Enter Your Email" 
+                            formControlName="coachEmail" 
+                            (keyup)="clearField('MOBILE')"
+                        />
+                       <i class="fa-solid fa-envelope"></i>           
+                      </span>
+                       <div *ngIf="coachSignUpMobileForm.controls['coachEmail'].touched && coachSignUpMobileForm.controls['coachEmail'].invalid" class="text-danger">
+                           <div *ngIf="coachSignUpMobileForm.controls['coachEmail'].errors && 
+                                coachSignUpMobileForm.controls['coachEmail'].errors['required'] && 
+                                !coachSignUpMobileForm.controls['coachMobile']?.value
+                                ">
+                                    Email is Required
+                           </div>
+                           <div *ngIf="coachSignUpMobileForm.controls['coachEmail'].errors && coachSignUpMobileForm.controls['coachEmail'].errors['email']">
+                             Invalid Email.
+                          </div>                         
+                       </div> 
+                   </div>
+                  <div class="col-sm-12">
+                      <div class="or text-center">
+                          <span>OR</span>
+                      </div>
+                  </div>
+                  <div class="col-sm-12 mb-3">
+                     <span class="inputIcon">
+                        <input 
+                            type="text" 
+                            name="mobile" 
+                            class="form-control" 
+                            placeholder="Enter Your Mobile Number" 
+                            [maxlength]="10" 
+                            formControlName="coachMobile"  
+                            onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) 
+                                        ? null 
+                                        : event.charCode >= 48 && event.charCode <= 57"
+                            (keyup)="clearField('EMAIL')"
+                        />
+                      <i class="fa-solid fa-mobile-screen-button"></i>           
+                     </span>
+                      <div *ngIf="coachSignUpMobileForm.controls['coachMobile'].touched && coachSignUpMobileForm.controls['coachMobile'].invalid" class="text-danger">
+                          <div *ngIf="coachSignUpMobileForm.controls['coachMobile'].errors && 
+                                coachSignUpMobileForm.controls['coachMobile'].errors['required'] && 
+                                !coachSignUpMobileForm.controls['coachEmail'].value">
+                                    Mobile Number is Required
+                          </div>
+                          <div *ngIf="coachSignUpMobileForm.controls['coachMobile'].errors && coachSignUpMobileForm.controls['coachMobile'].errors['pattern']">
+                              Please Enter 10 digit Mobile Number.
+                          </div>
+                      </div> 
+                  </div>
+                  <div class="col-sm-12 mb-3">
+                      <button type="submit" class="btn btn-blue w-100"  >SEND OTP</button>
+                  </div>
+              </div>
+          </form>
+        </div>      
+    </div>
+  </div>
+  
+  <ng-template #otpContent let-modal >    
+      <div class="modal-header d-block">
+          <div class="text-end">
+              <button type="button" class="btn-close" aria-label="Close"
+              (click)="modal.dismiss('Cross click')" (click)="stopCounter()"></button></div>
+          <h4 class="modal-title text-center">Confirm OTP</h4>        
+      </div>
+      <div class="modal-body">
+          <p class="text-center text-success">OTP sent successfully.</p>
+              <form [formGroup]="coachSignUpOtpVerifyForm">               
+                  <div class="mb-3">
+                      <input type="text" class="form-control" value="{{coachSignUpMobileNO}}" readonly>
+                  </div>
+                  <div class="mb-3">
+                      <input type="text" class="form-control" maxlength="6" (keyup.enter)="coachOtpVerifyFormSubmit()"  placeholder="Please Enter OTP" formControlName="coachSignUpOtp" required>
+                      <div *ngIf="coachSignUpOtpVerifyForm.controls['coachSignUpOtp'].touched && coachSignUpOtpVerifyForm.controls['coachSignUpOtp'].errors" class="text-danger">
+                          <div *ngIf="coachSignUpOtpVerifyForm.controls['coachSignUpOtp'].errors && coachSignUpOtpVerifyForm.controls['coachSignUpOtp'].errors['required']">
+                              Otp is Required
+                          </div>
+                          <div *ngIf="coachSignUpOtpVerifyForm.controls['coachSignUpOtp'].errors && coachSignUpOtpVerifyForm.controls['coachSignUpOtp'].errors['pattern']">
+                              Please Enter Correct OTP.
+                          </div>
+                      </div> 
+                  </div>
+                  <div class="text-center">
+                      <button type="submit" (click)="coachOtpVerifyFormSubmit()" class="btn btn-blue px-4 w-100 text-uppercase">Confirm OTP</button>
+                  </div>
+              </form>
+          <p class="text-center mt-3">Haven't received OTP? <button class="btn btn-blue mx-2 border-0" [disabled]="!resendOtpButton" (click)="startCounter(); coachSignUpMobile()">Resend OTP</button> {{counter}} sec &#9202;</p> 
+          <hr />    
+          <div class="text-center mt-3">
+              <small><strong>Note:</strong> Your One Time Password(OTP) is confidential. Please do not share it with anyone via e-mail, phone or any other medium.</small>
+          </div>
+      </div>
+  </ng-template>
+  
+  <app-loader *ngIf="mainLoader"></app-loader>

@@ -1,0 +1,114 @@
+[
+  {
+    "entityId": 1,
+    "entityName": "Media"
+  },
+  {
+    "entityId": 2,
+    "entityName": "MYAS"
+  },
+  {
+    "entityId": 4,
+    "entityName": "EMA - Opening Ceremony"
+  },
+  {
+    "entityId": 5,
+    "entityName": "EMA - Overlays Design"
+  },
+  {
+    "entityId": 6,
+    "entityName": "EMA - Event Days"
+  },
+  {
+    "entityId": 7,
+    "entityName": "NADA"
+  },
+  {
+    "entityId": 8,
+    "entityName": "TSR"
+  },
+  {
+    "entityId": 9,
+    "entityName": "Knowledge Partner"
+  },
+  {
+    "entityId": 10,
+    "entityName": "Medical Team"
+  },
+  {
+    "entityId": 11,
+    "entityName": "EMA - Accommodation"
+  },
+  {
+    "entityId": 12,
+    "entityName": "EMA - Catering"
+  },
+  {
+    "entityId": 13,
+    "entityName": "EMA - Transport"
+  },
+  {
+    "entityId": 15,
+    "entityName": "Security"
+  },
+  {
+    "entityId": 16,
+    "entityName": "SVP - Accommodation"
+  },
+  {
+    "entityId": 17,
+    "entityName": "SVP - Transport"
+  },
+  {
+    "entityId": 18,
+    "entityName": "SVP - Catering"
+  },
+  {
+    "entityId": 19,
+    "entityName": "SVP - Opening Ceremony"
+  },
+  {
+    "entityId": 20,
+    "entityName": "SVP - Overlays Design"
+  },
+  {
+    "entityId": 21,
+    "entityName": "SVP - Event Days"
+  },
+  {
+    "entityId": 22,
+    "entityName": "SVP - Others"
+  },
+  {
+    "entityId": 24,
+    "entityName": "Talent Identification"
+  },
+  {
+    "entityId": 25,
+    "entityName": "Partner or Accessibility Partner"
+  },
+  {
+    "entityId": 26,
+    "entityName": "Department of Youth Affairs, MYAS"
+  },
+  {
+    "entityId": 27,
+    "entityName": "PCI"
+  },
+  {
+    "entityId": 28,
+    "entityName": "CPSFI"
+  },
+  {
+    "entityId": 29,
+    "entityName": "Principal Sponsor - Deepali Sports"
+  },
+  {
+    "entityId": 30,
+    "entityName": "Powered by Sponsor - CII"
+  },
+  {
+    "entityId": 31,
+    "entityName": "Co-Powered by Sponsor - Surya Roshni Limited"
+  }
+]

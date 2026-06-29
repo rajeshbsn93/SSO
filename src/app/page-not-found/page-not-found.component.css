@@ -1,0 +1,22 @@
+:host .bg-login {
+  height: calc(100vh - 76px - 2rem);
+  background: url(/assets/images/login-bg.jpg) no-repeat center center;
+  background-size: cover;
+}
+
+:host .bg-login img {
+  width: 50%;
+  margin-bottom: 2.5rem;
+}
+
+@media (min-width: 1200px) {
+  .bg-login {
+    height: calc(100vh - 76px - 3rem) !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .bg-login img {
+    width: 75% !important;
+  }
+}

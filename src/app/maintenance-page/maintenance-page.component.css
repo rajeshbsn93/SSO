@@ -1,0 +1,40 @@
+.maintancepage{
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+}
+.maintancepage h2{font-size: 50px;
+    font-weight: bold;}
+.maintancepage p{color: #777;font-size: 20px;}
+.maintancepage .icon-gear{font-size: 80px;color: #c0c0c0;}
+.maintancepage .icon-gear :nth-child(1){
+    animation: spin 6s linear infinite;
+    -webkit-animation:spin 6s linear infinite;
+    -moz-animation:spin 6s linear infinite;
+    animation-direction: reverse;
+}
+.maintancepage .icon-gear :nth-child(2){
+    font-size: 70px; 
+    top: -44px;
+    left: -14px;
+    position: relative;
+    color: gold;
+    animation: spin 5s linear infinite;
+    -webkit-animation:spin 5s linear infinite;
+    -moz-animation:spin 5s linear infinite;
+}
+@-moz-keyframes spin { 
+    100% { -moz-transform: rotate(360deg); } 
+}
+@-webkit-keyframes spin { 
+    100% { -webkit-transform: rotate(360deg); } 
+}
+@keyframes spin { 
+    100% { 
+        -webkit-transform: rotate(360deg); 
+        transform:rotate(360deg); 
+    } 
+}

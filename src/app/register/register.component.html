@@ -1,0 +1,222 @@
+<div class="signup">
+  <div class="container">
+    <div class="midtitle text-center mb-3 mb-lg-4">
+      <h2>
+        <span class="d-block">REGISTRATION</span>
+        <!-- <div class="d-flex align-items-center justify-content-between"> -->
+        <div class="d-flex align-items-center justify-content-center">
+          <!-- <button
+            type="button"
+            mat-fab
+            class="bg-white text-dark back-btn"
+            (click)="goToPreviousPage()"
+          >
+            <mat-icon>arrow_back</mat-icon>
+          </button> -->
+          PLEASE SELECT YOUR ROLE
+          <!-- <div class="btn-balance-wrapper"></div> -->
+        </div>
+      </h2>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-sm-6 col-lg-4 col-xl-3 item">
+        <!-- <a routerLink="/athlete-signup" class="card text-center"> -->
+        <a href="javascript:void(0)" (click)="aadhaarRegistration(1)" class="card text-center">
+          <div class="iconimg">
+            <img src="assets/images/Athletes-h1.svg" alt="athelete Icon" />
+          </div>
+          <!-- <h3 class="text-uppercase">ATHLETE</h3> -->
+          <h3 class="text-uppercase">ATHLETE REGISTRATION USING AADHAAR</h3>
+        </a>
+      </div>
+      <div class="col-sm-6 col-lg-4 col-xl-3 item">
+        <!-- <a routerLink="/coach-signup" class="card text-center"> -->
+        <a href="javascript:void(0)" (click)="aadhaarRegistration(2)" class="card text-center">
+          <div class="iconimg">
+            <img src="assets/images/Coach-h1.svg" alt="Coach Icon" />
+          </div>
+          <!-- <h3 class="text-uppercase">COACH</h3> -->
+          <h3 class="text-uppercase">COACH REGISTRATION USING AADHAAR</h3>
+        </a>
+      </div>
+      <div class="col-sm-6 col-lg-4 col-xl-3 item">
+        <a routerLink="/academy-signup" class="card text-center">
+          <div class="iconimg">
+            <img
+              src="assets/images/Sports-Training-Center-h1.svg"
+              alt="Academy Icon"
+            />
+          </div>
+          <h3 class="text-uppercase">Academy</h3>
+        </a>
+      </div>
+
+      <div class="col-sm-6 col-lg-4 col-xl-3 item">
+        <!-- <a routerLink="/sport-scientist-signup" class="card text-center"> -->
+        <a href="javascript:void(0)" (click)="aadhaarRegistration(103)" class="card text-center">
+          <div class="iconimg">
+            <img
+              src="assets/images/Sports-Scientisth1.svg"
+              alt="Sports Scientist Icon"
+            />
+          </div>
+          <!-- <h3 class="text-uppercase text-nowrap">SPORTS SCIENTIST</h3> -->
+          <h3 class="text-uppercase">SPORTS SCIENTIST REGISTRATION USING AADHAAR</h3>
+        </a>
+      </div>
+
+      <div class="col-sm-6 col-lg-4 col-xl-3 item">
+        <!-- <a routerLink="/escortRegistration-signup" class="card text-center"> roleid 1030 in case of escort suggested by dhiraj sir and omendra -->
+        <a href="javascript:void(0)" (click)="aadhaarRegistration(1030)" class="card text-center">
+          <div class="iconimg">
+            <img
+              src="assets/images/escort.svg"
+              alt="Guide Runner Icon"
+              class="img-fluid w-50"
+            />
+          </div>
+          <!-- <h3 class="text-uppercase">
+            ESCORT / GUIDE RUNNER /
+            RAMP OPERATOR / Loader / wheeler escort / Interpreter
+          </h3> -->
+          <h3 class="text-uppercase">
+            ESCORT / GUIDE RUNNER /
+            RAMP OPERATOR / Loader / wheeler escort / Interpreter REGISTRATION USING AADHAAR
+          </h3>
+        </a>
+      </div>
+      <div class="col-sm-6 col-lg-4 col-xl-3 item">
+        <!-- <a routerLink="/technicalofficial" class="card text-center"> -->
+        <a href="javascript:void(0)" (click)="aadhaarRegistration(4)" class="card text-center">
+          <div class="iconimg">
+            <img
+              src="assets/images/TECHNICAL-OFFICIAL.svg"
+              alt="Technical Official Icon"
+            />
+          </div>
+          <h3 class="text-uppercase">TECHNICAL OFFICIAL REGISTRATION USING AADHAAR</h3>
+          <!-- <h3 class="text-uppercase">TECHNICAL OFFICIAL</h3> -->
+        </a>
+      </div>
+      <div class="col-sm-6 col-lg-4 col-xl-3 item">
+        <!-- <a routerLink="/managerRegistration" class="card text-center"> -->
+        <a href="javascript:void(0)" (click)="aadhaarRegistration(3)" class="card text-center">
+          <div class="iconimg">
+            <img src="assets/images/MANAGER.svg" alt="Manager Icon" />
+          </div>
+          <h3 class="text-uppercase">MANAGER REGISTRATION USING AADHAAR</h3>
+        </a>
+      </div>
+
+      <div class="col-sm-6 col-lg-4 col-xl-3 item">
+        <a routerLink="/volunterRegistration" class="card text-center">
+          <div class="iconimg">
+            <img src="assets/images/VOLUNTEER.svg" alt="Volunteer" />
+          </div>
+          <h3 class="text-uppercase">General VOLUNTEER</h3>
+        </a>
+      </div>
+
+      <div class="col-sm-6 col-lg-4 col-xl-3 item">
+        <a
+          routerLink="/sportSpecificVolunterRegistration"
+          class="card text-center"
+        >
+          <div class="iconimg">
+            <img
+              src="assets/images/sportsSpecificVolunteer.svg"
+              class="img-fluid w-50"
+              alt="Sports Specific Volunteer Icon "
+            />
+          </div>
+          <h3 class="text-uppercase">SPORTS SPECIFIC VOLUNTEER</h3>
+        </a>
+      </div>
+
+      <div class="col-sm-6 col-lg-4 col-xl-3 item">
+        <!-- <a routerLink="/competionManager" class="card text-center"> -->
+        <a href="javascript:void(0)" (click)="aadhaarRegistration(11)" class="card text-center">
+          <div class="iconimg">
+            <img
+              src="assets/images/competition manage.svg"
+              class="img-fluid w-50"
+              alt="Competition Manager Icon"
+            />
+          </div>
+          <h3 class="text-uppercase">COMPETITION MANAGER REGISTRATION USING AADHAAR</h3>
+        </a>
+      </div>
+      <div class="col-sm-6 col-lg-4 col-xl-3 item">
+        <a routerLink="/accreditationRegistration" class="card text-center">
+          <div class="iconimg">
+            <img
+              src="assets/images/accreditation.svg"
+              class="img-fluid w-50"
+              alt="Accreditation Icon"
+            />
+          </div>
+          <h3 class="text-uppercase">ACCREDITATION</h3>
+        </a>
+      </div>
+      <div class="col-sm-6 col-lg-4 col-xl-3 item">
+        <a
+          routerLink="/protocolDignitariesRegistration"
+          class="card text-center"
+        >
+          <div class="iconimg">
+            <img
+              src="assets/images/protocolRegistration.svg"
+              class="img-fluid w-50"
+              alt="Protocol Icon"
+            />
+          </div>
+          <h3 class="text-uppercase">PROTOCOL</h3>
+        </a>
+      </div>
+      <div class="col-sm-6 col-lg-4 col-xl-3 item">
+        <!-- <a routerLink="/chef-de-mission-registration" class="card text-center"> -->
+        <a href="javascript:void(0)" (click)="aadhaarRegistration(1006)" class="card text-center">
+          <div class="iconimg">
+            <img
+              src="assets/images/CDM.svg"
+              class="img-fluid w-50"
+              alt="Protocol Icon"
+            />
+          </div>
+          <h3 class="text-uppercase">Chef De Mission / UCM REGISTRATION USING AADHAAR</h3>
+        </a>
+      </div>
+      <div class="col-sm-6 col-lg-4 col-xl-3 item">
+        <!-- <a routerLink="/nodal-officer-registration" class="card text-center"> -->
+        <a href="javascript:void(0)" (click)="aadhaarRegistration(666)" class="card text-center">
+          <div class="iconimg">
+            <img
+              src="assets/images/NO.svg"
+              class="img-fluid w-50"
+              alt="Protocol Icon"
+            />
+          </div>
+          <h3 class="text-uppercase">Nodal Officer REGISTRATION USING AADHAAR</h3>
+        </a>
+      </div>
+      <div class="col-sm-6 col-lg-4 col-xl-3 item">
+        <a routerLink="/booking-signup" class="card text-center">
+          <div class="iconimg">
+            <img src="assets/images/THUMB_STADIA2.svg" class="img-fluid" style="width:60%" />
+          </div>
+          <h3 class="text-uppercase">Registration for Stadia Booking</h3>
+        </a>
+      </div>
+      <div class="col-sm-6 col-lg-4 col-xl-3 item">
+        <!-- <a routerLink="/athlete-signup" class="card text-center"> -->
+        <a href="javascript:void(0)" (click)="aadhaarRegistration(181)" class="card text-center">
+          <div class="iconimg">
+            <img src="assets/images/pe-teacher.svg" alt="athelete Icon" />
+          </div>
+          <!-- <h3 class="text-uppercase">ATHLETE</h3> -->
+          <h3 class="text-uppercase">PE TEACHER REGISTRATION USING AADHAAR</h3>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

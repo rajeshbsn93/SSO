@@ -1,0 +1,692 @@
+<div class="academySignup">
+  <div class="container">
+    <div class="card border-0">
+      <div class="text-center mb-3 mb-md-4">
+        <h1 class="mb-lg-3">Registration Form For Technical Official</h1>
+        <h5>Welcome ! Please register to your account.</h5>
+      </div>
+      <form [formGroup]="technicalOffForm" [autocomplete]="false">
+        <div class="row justify-content-center align-items-center   mb-3">
+          <div class="col-auto">
+            <div class="profile-image-competetion-registration">
+              <ng-container *ngIf="!hideProfileUpload; else hideProfile">
+                <i (click)="fileInput.click()">
+                  <ng-container *ngIf="profilePicUrl; else demoProfilePic">
+                    <img [src]="profilePicUrl" class="img-fluid" alt="profile photo">
+                  </ng-container>            
+                  <ng-template #demoProfilePic >
+                    <img src="../../assets/images/placeholderProfile.png" class="img-fluid" alt="">
+                  </ng-template>
+                
+                  <i class="fa-solid fa-plus profile-plus"  >
+                    <input type="file" class="form-control" #fileInput [hidden]="true" (change)="profilePicFileUpload(fileInput.files)" accept=".png, .jpg, .jpeg">
+                  </i>
+                </i>
+              </ng-container>
+              <ng-template #hideProfile>
+                <img [src]="profilePicUrl" class="img-fluid" alt="profile photo">
+              </ng-template> 
+            </div>
+            <div *ngIf="technicalOffForm.get('img_path')?.touched && technicalOffForm.get('img_path')?.value==''">
+              <div class="me-2 text-danger">Image Required</div>
+            </div>
+          </div>
+        </div>
+        <div class="row mt-3">
+          <div class="col-12 mb-2">
+            <h3 class="blue-heading text-uppercase">Personal Information</h3>
+          </div>
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <input type="text" class="form-control"  placeholder="Enter Full Name*" formControlName="name" Onlystring/>
+            </span>
+
+            <div *ngIf="technicalOffForm.get('name')?.touched && technicalOffForm.get('name')?.errors?.['required']">
+              <div class="me-2 text-danger">Name Required</div>
+            </div>
+          
+          </div>
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <!-- <input type="date" class="form-control"   placeholder="Select Date of Birth" formControlName="dob" [max]="minDateDob"> -->
+              <mat-form-field appearance="fill" class="w-100" (click)="datePicker.open()" (keypress)="false">
+                <mat-label>Date of Birth</mat-label>
+                <input matInput [matDatepicker]="datePicker" [max]="todayDate" formControlName="dob" (dateChange)="getDate()">
+                <mat-datepicker-toggle matSuffix [for]="datePicker"></mat-datepicker-toggle>
+                <mat-datepicker #datePicker></mat-datepicker>
+              </mat-form-field>
+            </span>
+            <div *ngIf="technicalOffForm.get('dob')?.touched && technicalOffForm.get('dob')?.errors?.['required']">
+              <div class="me-2 text-danger">DOB Required</div>
+            </div>
+          
+          </div>
+
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <!-- <input type="text" class="form-control"  placeholder="Enter Age" [value]="todayDate-technicalOffForm.get(dob)"/> -->
+              <ng-container *ngIf="technicalOffForm.get('dob')?.getRawValue()==''">
+                <input type="text" class="form-control" readonly placeholder="Age"/>
+
+              </ng-container>
+              <ng-container *ngIf="technicalOffForm.get('dob')?.getRawValue()!=''">
+                <input type="text" class="form-control" [value]="age+' Years'" readonly placeholder="Enter Age"/>
+
+              </ng-container>
+            </span>
+          </div>
+
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <select  class="form-select" formControlName="gender">
+                <option value="" selected="selected">Select Gender*</option>
+                <option value="M">Male</option>
+                <option value="F">Female</option>
+                <option value="T">Transgender</option>
+              </select> 
+            </span>
+            <div *ngIf="technicalOffForm.get('gender')?.touched && technicalOffForm.get('gender')?.errors?.['required']">
+              <div class="me-2 text-danger">Gender Required</div>
+            </div>
+          </div>
+          <!-- <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+            <select  class="form-select">
+              <option value="1">Select Sate/UT</option>
+              <option value="1">Select Gender</option>
+            </select> 
+            </span>
+          </div> -->
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <select class="form-select" #sportId formControlName="sport_id" (change)="getNSFDetails(sportId.value)">
+                <option value="" selected="selected">Select Sports Discipline*</option>
+                <option *ngFor="let sport of sportMasterList" [value]="sport.sport_detail_id">{{sport.sport_display_name}}</option>
+              </select> 
+            </span>
+            <div *ngIf="technicalOffForm.get('sport_id')?.touched && technicalOffForm.get('sport_id')?.errors?.['required']">
+              <div class="me-2 text-danger">Discipline Required</div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <!-- <input type="text" class="form-control"  placeholder="Enter NSF Name" formControlName="nsf_name"/> -->
+              <select class="form-select" #nsfName formControlName="nsf_name" (change)="setNSFDetails(nsfName.value)">
+                <option value="" selected="selected">Select NSF Name*</option>
+                <option *ngFor="let nsf of nsfDetails" [value]="nsf.user_display_name">{{nsf.user_display_name}}</option>
+              </select>
+            </span>
+            <div *ngIf="technicalOffForm.get('nsf_name')?.touched && technicalOffForm.get('nsf_name')?.errors?.['required']">
+              <div class="me-2 text-danger">NSF NAME Required</div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <input type="email" class="form-control"  placeholder="Enter NSF Email ID*" formControlName="nsf_email"/>
+            </span>
+          </div>
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <input type="text" class="form-control"  placeholder="Enter NSF Mobile Number*" formControlName="nsf_phone"/>
+            </span>
+          </div>
+
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <select  class="form-select" formControlName="to_level">
+                <option value="" selected="selected">Select Technical Official Level*</option>
+                <option value="national">National</option>
+                <option value="international">International</option>
+              </select> 
+            </span>
+            <div *ngIf="technicalOffForm.get('to_level')?.touched && technicalOffForm.get('to_level')?.errors?.['required']">
+              <div class="me-2 text-danger">Official Level Required</div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <input type="text" class="form-control" formControlName="nsf_designation"  placeholder="Enter Designation*" Onlystring/>
+            </span>
+
+            <div *ngIf="technicalOffForm.get('nsf_designation')?.touched && technicalOffForm.get('nsf_designation')?.errors?.['required']">
+              <div class="me-2 text-danger">Designation Required</div>
+            </div>
+          </div>
+          <!-- <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <input type="number" class="form-control" placeholder="Enter Mobile Number"/>
+            </span>
+          </div> -->
+          <hr>
+          <div class="col-12 my-2">
+            <h3 class="blue-heading text-uppercase">User Credentials</h3>
+          </div>
+
+          <div class="col-md-6 col-12 mb-3">
+            <span class="inputIcon">
+              <input  type="text" class="form-control" placeholder="Enter User Name*" appAlphanumericSpecial  formControlName="user_name" autocomplete="off">
+            </span>
+
+            <div *ngIf="technicalOffForm.get('user_name')?.touched && technicalOffForm.get('user_name')?.errors?.['required']">
+              <div class="me-2 text-danger">UserName Required</div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 mb-3">
+            <!-- <span class="inputIcon">
+              <input
+              type="text"
+              name="email"
+              class="form-control" 
+              placeholder="Password"
+            />
+            <i class="fa-solid fa-eye"></i> 
+            </span> -->
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Password*</mat-label>
+              <input matInput [type]="hide ? 'password' : 'text'" formControlName="password">
+              <button mat-icon-button matSuffix (click)="hide = !hide" [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide">
+                <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+              </button>
+            </mat-form-field>
+            <div *ngIf="technicalOffForm.controls['password'].touched &&  technicalOffForm.controls['password'].invalid" class="text-danger">
+              <div *ngIf="technicalOffForm.controls['password'].errors && technicalOffForm.controls['password'].errors['required']">
+                  Password is Required
+              </div>
+              <small *ngIf="technicalOffForm.controls['password'].errors && technicalOffForm.controls['password'].errors['pattern']">
+                Minimum eight characters, at least one uppercase letter, one lowercase letter, 
+                  one number and one special character</small>
+            </div>
+          </div>
+
+          <div class="col-sm-6 mb-3">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Confirm Password*</mat-label>
+              <input matInput [type]="hide1 ? 'password' : 'text'" formControlName="confirmPass">
+              <button mat-icon-button matSuffix (click)="hide1 = !hide1" [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide1">
+                <mat-icon>{{hide1 ? 'visibility_off' : 'visibility'}}</mat-icon>
+              </button>
+            </mat-form-field>
+            <div class="text-danger" *ngIf="(technicalOffForm.controls['confirmPass'].value)!=(technicalOffForm.controls['password'].value)">
+              Confirm Password and New Password Must Be Same
+            </div>
+          </div>
+
+
+          <div class="col-12 my-2">
+            <h3 class="dark-heading-h3">Sizes (Track Suit/Tshirt/Pant)</h3>
+          </div>
+          <div class="col-md-4 col-12 mb-3">
+            <span class="inputIcon">
+              <select  class="form-select" formControlName="suit_size">
+                <option value="" selected="selected">Track Suit Select Size*</option>
+                <option *ngFor="let size of trackShirtSize" [value]="size.value">{{size.text}}</option>
+              </select>
+            </span>
+            <div *ngIf="technicalOffForm.get('suit_size')?.touched && technicalOffForm.get('suit_size')?.errors?.['required']">
+              <div class="me-2 text-danger">Suit Size Required</div>
+            </div>
+          </div>
+
+          <div class="col-md-4 col-12 mb-3">
+            <span class="inputIcon">
+              <select  class="form-select" formControlName="shirt_size">
+                <option value="" selected="selected">T-shirt Select Size*</option>
+                <option *ngFor="let size of trackShirtSize" [value]="size.value">{{size.text}}</option>
+              </select>
+            </span>
+            <div *ngIf="technicalOffForm.get('shirt_size')?.touched && technicalOffForm.get('shirt_size')?.errors?.['required']">
+              <div class="me-2 text-danger">Shirt Size Required</div>
+            </div>
+          </div>
+          <div class="col-md-4 col-12 mb-3">
+            <span class="inputIcon">
+              <select  class="form-select" formControlName="pant_size">
+                <option value="" selected="selected">Pant Select Size*</option>
+                <option *ngFor="let pantSize of pantSizeList" [value]="pantSize.value">{{pantSize.text}}</option>
+              </select>
+            </span>
+            <div *ngIf="technicalOffForm.get('pant_size')?.touched && technicalOffForm.get('pant_size')?.errors?.['required']">
+              <div class="me-2 text-danger">Pant Size Required</div>
+            </div>
+          </div>
+          
+      
+
+        
+        </div>
+
+        <hr>
+      
+        <div class="row">
+          <div class="col-12 mb-3">
+            <h3 class="blue-heading text-uppercase">Contact Information</h3>
+          </div>
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <input  type="text" maxlength="10" #mobile class="form-control" (change)="checkValidCredential(mobile.value,'1','mobile')" formControlName="mobile"  placeholder="Enter Mobile No.*" appMobileNumber/>
+            </span>
+            <!-- <div *ngIf="technicalOffForm.get('mobile')?.touched && technicalOffForm.get('mobile')?.errors?.['required']">
+
+              <div class="me-2 text-danger">Mobile Required</div>
+            </div> -->
+            <div *ngIf="technicalOffForm.get('mobile')?.touched &&  technicalOffForm.get('mobile')?.invalid" class="text-danger">
+              <div *ngIf="technicalOffForm.get('mobile')?.touched && technicalOffForm.get('mobile')?.errors?.['required']">
+                  Mobile is Required
+              </div>
+              <small *ngIf="technicalOffForm.get('mobile')?.errors && technicalOffForm.get('mobile')?.errors?.['pattern']">
+                Invalid Mobile</small>
+            </div>
+          </div>
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <input type="text" maxlength="10" class="form-control" formControlName="alt_mobile" placeholder="Enter Alternate Mobile No." appMobileNumber/>
+            </span>
+            <!-- <div *ngIf="technicalOffForm.get('mobile')?.touched && technicalOffForm.get('mobile')?.errors?.['required']">
+              <div class="me-2 text-danger">Mobile Required</div>
+            </div> -->
+            <div *ngIf="technicalOffForm.get('alt_mobile')?.touched &&  technicalOffForm.get('alt_mobile')?.invalid" class="text-danger">
+              <div *ngIf="technicalOffForm.get('alt_mobile')?.touched && technicalOffForm.get('alt_mobile')?.errors?.['required']">
+                  Mobile is Required
+              </div>
+              <small *ngIf="technicalOffForm.get('alt_mobile')?.errors && technicalOffForm.get('alt_mobile')?.errors?.['pattern']">
+                Invalid Mobile</small>
+            </div>
+          </div>
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <input type="email" #email class="form-control" (change)="checkValidCredential(email.value,'2','email')" formControlName="email" placeholder="Enter Email ID*" appEmail/>
+            </span>
+            <div *ngIf="technicalOffForm.controls['email'].touched &&  technicalOffForm.controls['email'].invalid" class="text-danger">
+              <div *ngIf="technicalOffForm.controls['email'].errors && technicalOffForm.controls['email'].errors['required']">
+                  Email is Required
+              </div>
+              <small *ngIf="technicalOffForm.controls['email'].errors && technicalOffForm.controls['email'].errors['email']">
+                Invalid Email</small>
+            </div>
+          </div>
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <input type="email" class="form-control" formControlName="alt_email" placeholder="Enter Alternate Email ID" appEmail/>
+            </span>
+            <div *ngIf="technicalOffForm.controls['alt_email'].touched &&  technicalOffForm.controls['email'].invalid" class="text-danger">
+              <!-- <div *ngIf="technicalOffForm.controls['alt_email'].errors && technicalOffForm.controls['alt_email'].errors['required']">
+                  Email is Required
+              </div> -->
+              <small *ngIf="technicalOffForm.controls['alt_email'].errors && technicalOffForm.controls['alt_email'].errors['email']">
+                Invalid Email</small>
+            </div>
+          </div>
+          <div class="col-12 mb-3">
+            <span class="inputIcon">
+              <input type="text" class="form-control" formControlName="comm_add_1"  (keydown)="onKeyDown()" placeholder="Enter Communication Address Line 1*"/>
+            </span>
+            <div *ngIf="technicalOffForm.get('comm_add_1')?.touched && technicalOffForm.get('comm_add_1')?.errors?.['required']">
+              <div class="me-2 text-danger">Communication Address Required</div>
+            </div>
+          </div>
+
+          <div class="col-12 mb-3">
+            <span class="inputIcon">
+              <input type="text" class="form-control" formControlName="comm_add_2" (keydown)="onKeyDown()" placeholder="Enter Communication Address Line 2"/>
+            </span>
+          </div>
+
+          <!-- <div class="col-12 mb-3">
+            <span class="inputIcon">
+              <input type="email" class="form-control"  placeholder="Enter Communication Address Line 3"/>
+            </span>
+          </div> -->
+
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <select #stateId class="form-select" formControlName="comm_state_id"  (change)="getDistrictListOnState(stateId.value,'Contact')">
+                <option value="" selected="selected">Select State*</option>
+                <option *ngFor="let state of stateList" [value]="state.id">{{state.state_name}}</option>
+              </select>
+            </span>
+            <div *ngIf="technicalOffForm.get('comm_state_id')?.touched && technicalOffForm.get('comm_state_id')?.errors?.['required']">
+              <div class="me-2 text-danger">State Required</div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <select #districtId class="form-select" formControlName="comm_district_id" (change)="getBlockListOnDistrict(districtId.value,'Contact')">
+                <option value="" selected="selected">Select District*</option>
+                <option *ngFor="let district of contactAddDistrictListonState" [value]="district.districtId">{{district.district_Name}}</option>
+              </select>
+              <div *ngIf="technicalOffForm.get('comm_district_id')?.touched && technicalOffForm.get('comm_district_id')?.errors?.['required']">
+                <div class="me-2 text-danger">District Required</div>
+              </div>
+            </span>
+          </div>
+
+          <div class="col-sm-4 mb-3">
+            <span class="inputIcon">
+              <!-- <input type="text" class="form-control"  placeholder="Block"/> -->
+              <select class="form-select" formControlName="comm_block_id" (change)="onKeyDown()">
+                <option value="" selected="selected">Select Block</option>
+                <option *ngFor="let block of contactAddblockList" [value]="block.blockId">{{block.block_Name}}</option>
+              </select>
+            </span>
+            
+          </div>
+
+          <div class="col-sm-4 mb-3">
+            <span class="inputIcon">
+              <!-- <input type="text" class="form-control"  placeholder="City"/> -->
+              <select class="form-select" formControlName="comm_city_id" (change)="getPinCodeList(districtId.value,'Contact')">
+                <option value="" selected="selected">Select City*</option>
+                <option *ngFor="let city of contactAddCityList" [value]="city.id">{{city.city_name}}</option>
+              </select>
+            </span>
+            <div *ngIf="technicalOffForm.get('comm_city_id')?.touched && technicalOffForm.get('comm_city_id')?.errors?.['required']">
+              <div class="me-2 text-danger">City Required</div>
+            </div>
+          </div>
+
+
+          <!-- <div class="col-sm-4 mb-3">
+            <span class="inputIcon">
+              <input type="text" class="form-control"  placeholder="Taluka"/>
+            </span>
+          </div> -->
+
+          <div class="col-sm-4 mb-3">
+            <span class="inputIcon">
+              <!-- <input type="number" class="form-control"  placeholder="Enter Pin Code"/> -->
+              <select class="form-select" formControlName="comm_pincode" (change)="onKeyDown()" >
+                <option value="" selected="selected">Select Pin Code*</option>
+                <option *ngFor="let pin of contactAddPinCodeList" [value]="pin.pinCodeId">{{pin.pinCode}}</option>
+              </select>
+            </span>
+            <div *ngIf="technicalOffForm.get('comm_pincode')?.touched && technicalOffForm.get('comm_pincode')?.errors?.['required']">
+              <div class="me-2 text-danger">Pin Code Required</div>
+            </div>
+          </div>
+
+          <div class="col-12 mb-3">
+            <span class="inputIcon">
+              <span class="dark-heading-h3">Permanent Address:</span> 
+              <span class="text-primary ms-1">Same As Above
+                <mat-checkbox class="example-margin ms-1" formControlName="per_same_as_comm"
+                (change)="toggle()" [disabled]="updateFieldStatus()"></mat-checkbox>
+              </span>
+            </span>
+          </div>
+          <div class="col-12 mb-3">
+            <span class="inputIcon">
+              <input type="text"  appAlphanumericSpecial class="form-control" formControlName="per_add_1" placeholder="Enter Permanent Address Line 1*"
+              [attr.disabled]="technicalOffForm.get('per_same_as_comm')?.value ? true: null"/>
+            </span>
+            <div *ngIf="technicalOffForm.get('per_add_1')?.touched && technicalOffForm.get('per_add_1')?.errors?.['required']">
+              <div class="me-2 text-danger">Permanent Address Required</div>
+            </div>
+          </div>
+          <div class="col-12 mb-3">
+            <span class="inputIcon">
+              <input type="text" appAlphanumericSpecial class="form-control" formControlName="per_add_2" placeholder="Enter Permanent Address Line 2"
+              [attr.disabled]="technicalOffForm.get('per_same_as_comm')?.value ? true: null"/>
+            </span>
+          </div>
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <select #PermanentStateId class="form-select" formControlName="per_state_id" 
+              (change)="getDistrictListOnState(PermanentStateId.value,'Permanent')"
+              [attr.disabled]="technicalOffForm.get('per_same_as_comm')?.value ? true: null">
+                <option value="" selected="selected">Select State*</option>
+                <option *ngFor="let state of stateList" [value]="state.id">{{state.state_name}}</option>
+              </select>
+            </span>
+            <div *ngIf="technicalOffForm.get('per_state_id')?.touched && technicalOffForm.get('per_state_id')?.errors?.['required']">
+              <div class="me-2 text-danger">State Required</div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <!-- <input type="text" class="form-control"  placeholder="District"/> -->
+              <select #permanentDistrictId formControlName="per_district_id" class="form-select" 
+              (change)="getBlockListOnDistrict(permanentDistrictId.value,'Permanent')"
+              [attr.disabled]="technicalOffForm.get('per_same_as_comm')?.value ? true: null">
+                <option value="" selected="selected">Select District*</option>
+                <option *ngFor="let district of permanentAddDistrictListonState" [value]="district.districtId">{{district.district_Name}}</option>
+              </select>
+            </span>
+            <div *ngIf="technicalOffForm.get('per_district_id')?.touched && technicalOffForm.get('per_district_id')?.errors?.['required']">
+              <div class="me-2 text-danger">District Required</div>
+            </div>
+          </div>
+
+          <div class="col-sm-4 mb-3">
+            <span class="inputIcon">
+              <!-- <input type="text" class="form-control"  placeholder="Block"/> -->
+              <select class="form-select" formControlName="per_block_id" [attr.disabled]="technicalOffForm.get('per_same_as_comm')?.value ? true: null">
+                <option value="" selected="selected">Select Block</option>
+                <option *ngFor="let block of permanentAddBlockList" [value]="block.blockId">{{block.block_Name}}</option>
+              </select>
+            </span>
+          </div>
+
+          <div class="col-sm-4 mb-3">
+            <span class="inputIcon">
+              <!-- <input type="text" class="form-control"  placeholder="City"/> -->
+              <select class="form-select" formControlName="per_city_id" (change)="getPinCodeList(permanentDistrictId.value,'Permanent')"
+              [attr.disabled]="technicalOffForm.get('per_same_as_comm')?.value ? true: null">
+                <option value="" selected="selected">Select City*</option>
+                <option *ngFor="let city of permanentAddCityList" [value]="city.id">{{city.city_name}}</option>
+              </select>
+            </span>
+            <div *ngIf="technicalOffForm.get('per_city_id')?.touched && technicalOffForm.get('per_city_id')?.errors?.['required']">
+              <div class="me-2 text-danger">City Required</div>
+            </div>
+          </div>
+
+
+          <!-- <div class="col-sm-4 mb-3">
+            <span class="inputIcon">
+              <input type="text" class="form-control"  placeholder="Taluka"/>
+            </span>
+          </div> -->
+
+          <div class="col-sm-4 mb-3">
+            <span class="inputIcon">
+              <!-- <input type="number" class="form-control"  placeholder="Enter Pin Code"/> -->
+              <select class="form-select" formControlName="per_pincode" [attr.disabled]="technicalOffForm.get('per_same_as_comm')?.value ? true: null">
+                <option value="" selected="selected">Select Pin Code*</option>
+                <option *ngFor="let pin of permanentAddPinCodeList" [value]="pin.pinCodeId">{{pin.pinCode}}</option>
+              </select>
+            </span>
+            <div *ngIf="technicalOffForm.get('per_pincode')?.touched && technicalOffForm.get('per_pincode')?.errors?.['required']">
+              <div class="me-2 text-danger">Pin Code Required</div>
+            </div>
+          </div>
+
+          <hr>
+          <div class="col-12 mb-3">
+            <h3 class="blue-heading text-uppercase">Additional Information & Documents</h3>
+          </div>
+          <!-- <div class="col-sm-6 mb-3">
+            <span class="inputIconAdhar">
+              <input [type]="isAdhar ? 'password' : 'text'" class="form-control" formControlName="aadhar" minlength="12" maxlength="12" appOnlyNumeric placeholder="Enter Aadhar Card Number*"/>
+              <button mat-icon-button matSuffix (click)="isAdhar = !isAdhar" [attr.aria-label]="'Hide aadhar'" [attr.aria-pressed]="isAdhar">
+                <mat-icon>{{isAdhar ? 'visibility_off' : 'visibility'}}</mat-icon>
+              </button>
+            </span>
+            <div *ngIf="technicalOffForm.get('aadhar')?.touched &&  technicalOffForm.get('aadhar')?.invalid" class="text-danger">
+              <div *ngIf="technicalOffForm.get('aadhar')?.errors && technicalOffForm.get('aadhar')?.errors?.['required']">
+                  Aadhar is Required
+              </div>
+              <small *ngIf="technicalOffForm.get('aadhar')?.errors && technicalOffForm.get('aadhar')?.errors?.['pattern']">
+                Invalid Aadhar</small>
+            </div>
+          </div> -->
+
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <input type="text" #panCard class="form-control" formControlName="pan" (input)="panCard.value = panCard.value.toUpperCase()" placeholder="Enter Pan Card Number"/>
+            </span>
+            <!-- <div *ngIf="technicalOffForm.get('pan')?.touched && technicalOffForm.get('pan')?.errors?.['required']">
+              <div class="me-2 text-danger">Pan Required</div>
+            </div> -->
+            <div *ngIf="technicalOffForm.get('pan')?.touched &&  technicalOffForm.get('pan')?.invalid" class="text-danger">
+              <!-- <div *ngIf="technicalOffForm.get('pan')?.errors && technicalOffForm.get('pan')?.errors?.['required']">
+                  Pan Card is Required
+              </div> -->
+              <small *ngIf="technicalOffForm.get('pan')?.errors && technicalOffForm.get('pan')?.errors?.['pattern']">
+                Please Enter Your Correct Pan Card</small>
+            </div>
+          </div>
+
+          <div class="col-12 mb-3">
+            <!-- <div class="form-floating  position-relative ">
+              <div class="inputFileUpload-wraper border rounded-1 p-2 d-flex flex-lg-row flex-column align-items-center justify-content-lg-between justify-content-md-center ">
+                <div class="upload-button-text ">
+                  Select Document to Upload(Aadhaar/Passport/Voter ID)
+                </div>
+                <div class="inputfileLevel position-relative ">
+                  <span class="text-uppercase uploadLevel ">Upload</span>
+                  <input type="file" class="inputUpload" #documentFileInput (change)="documentToUploadFileUpload(documentFileInput.files)"
+                    accept=".gif, .jpg, .jpeg, .png, .xls, .xlsx, .doc, .docx, .pdf" >
+                </div>
+                <a class="ms-2 eyeIcon" *ngIf="this.technicalOffForm.get('other_document_path')?.value" [href]="staticFileURl+this.technicalOffForm.get('other_document_path')?.value" target="_blank">
+                  <mat-icon>remove_red_eye</mat-icon>
+                </a>
+              </div>
+            </div> -->
+            <div class="form-floating  position-relative ">
+              <div
+                class="inputFileUpload-wraper border rounded-1 p-2 d-flex flex-lg-row flex-column align-items-center justify-content-lg-between justify-content-md-center ">
+                <div class="upload-button-text ">
+                  Select Document to Upload(Passport/Voter ID)*
+                </div>
+                <div class="d-flex align-items-center">
+                  <div class="inputfileLevel d-flex align-items-center position-relative ">
+                    <span class="text-uppercase uploadLevel ">Upload</span>
+                    <input type="file" class="inputUpload" #documentFileInput (change)="documentToUploadFileUpload(documentFileInput.files)"
+                      accept=".gif, .jpg, .jpeg, .png, .xls, .xlsx, .doc, .docx, .pdf">
+                      <!-- <mat-icon *ngIf="false" class="ms-2">remove_red_eye</mat-icon> -->
+                    <!-- <input type="hidden"  > -->
+                  </div>
+                  <a class="ms-2" *ngIf="this.technicalOffForm.get('other_document_path')?.value" [href]="staticFileURl + this.technicalOffForm.get('other_document_path')?.value" target="_blank">
+                    <mat-icon class="" >remove_red_eye</mat-icon>
+                  </a>
+                </div>
+                
+                <!-- <a *ngIf="viewPathNew" [href]="viewPathNew" target="_blank">
+              <mat-icon class="position-absolute" style="right: 10px; top: 25%;">remove_red_eye</mat-icon>
+            </a> -->
+              </div>
+            </div>
+            <!-- <div
+              *ngIf="volunteerForm.get('cancelled_cheque_upload')?.touched && volunteerForm.get('cancelled_cheque_upload')?.value=='' ">
+              <div class="me-2 text-danger">Cancelled Cheque Required</div>
+            </div> -->
+            <div *ngIf="technicalOffForm.get('other_document_path')?.touched && technicalOffForm.get('other_document_path')?.value=='' ">
+              <div class="me-2 text-danger">Document Required</div>
+            </div>
+          </div>
+          <div class="col-12 mb-3">
+            <h3 class="dark-heading-h3">Bank Account Details</h3>
+          </div>
+
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <input type="text" class="form-control" #ifscCode formControlName="bank_ifsc_code" placeholder="Please Enter IFSC Code*" (change)="getBankDetails(ifscCode.value)"/>
+            </span>
+            <div *ngIf="technicalOffForm.get('bank_ifsc_code')?.touched && technicalOffForm.get('bank_ifsc_code')?.errors?.['required']">
+              <div class="me-2 text-danger">Bank IFSC Code Required</div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <input type="text" class="form-control" formControlName="bank_account_number" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) 
+              ? null 
+              : event.charCode >= 48 && event.charCode <= 57" placeholder="Please Enter Bank Account Number*"/>
+            </span>
+            <div *ngIf="technicalOffForm.get('bank_account_number')?.touched && technicalOffForm.get('bank_account_number')?.errors?.['required']">
+              <div class="me-2 text-danger">Bank Account Number Required</div>
+            </div>
+          </div>
+          
+
+          <div class="col-sm-6 mb-3">
+            <span class="inputIcon">
+              <input type="text" class="form-control" formControlName="bank_name" placeholder="Please Enter Bank Name*"/>
+            </span>
+            <div *ngIf="technicalOffForm.get('bank_name')?.touched && technicalOffForm.get('bank_name')?.errors?.['required']">
+              <div class="me-2 text-danger">Bank Name Required</div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-12 mb-3">
+            <!-- <div class="form-floating  position-relative ">
+              <div class="inputFileUpload-wraper border rounded-1 p-2 d-flex flex-lg-row flex-column align-items-center justify-content-lg-between justify-content-md-center ">
+                <div class="upload-button-text ">
+                  Cancelled Cheque Photo
+                </div>
+                <div class="inputfileLevel position-relative ">
+                  <span class="text-uppercase uploadLevel ">Upload</span>
+                  <input type="file" class="inputUpload" #cancelChecqueFileInput (change)="cancelCheque(cancelChecqueFileInput.files)"
+                    accept=".gif, .jpg, .jpeg, .png, .xls, .xlsx, .doc, .docx, .pdf" >
+                </div>
+                <a class="ms-2 eyeIcon" *ngIf="this.technicalOffForm.get('bank_cancelled_cheque')?.value" [href]="staticFileURl + this.technicalOffForm.get('bank_cancelled_cheque')?.value" target="_blank">
+                  <mat-icon>remove_red_eye</mat-icon>
+                </a>
+              </div>
+              <div *ngIf="technicalOffForm.get('bank_cancelled_cheque')?.touched && technicalOffForm.get('bank_cancelled_cheque')?.value==''">
+                <div class="me-2 text-danger">Cancel Cheque Required</div>
+              </div>
+            </div> -->
+            <div class="form-floating  position-relative ">
+              <div
+                class="inputFileUpload-wraper border rounded-1 p-2 d-flex flex-lg-row flex-column align-items-center justify-content-lg-between justify-content-md-center ">
+                <div class="upload-button-text ">
+                  Cancelled Cheque Photo*
+                </div>
+                <div class="d-flex align-items-center">
+                  <div class="inputfileLevel d-flex align-items-center position-relative ">
+                    <span class="text-uppercase uploadLevel ">Upload</span>
+                    <input type="file" class="inputUpload" #cancelChecqueFileInput (change)="cancelCheque(cancelChecqueFileInput.files)"
+                      accept=".gif, .jpg, .jpeg, .png, .xls, .xlsx, .doc, .docx, .pdf">
+                      <!-- <mat-icon *ngIf="false" class="ms-2">remove_red_eye</mat-icon> -->
+                    <!-- <input type="hidden"  > -->
+                  </div>
+                  <a class="ms-2" *ngIf="this.technicalOffForm.get('bank_cancelled_cheque')?.value" [href]="staticFileURl + this.technicalOffForm.get('bank_cancelled_cheque')?.value" target="_blank">
+                    <mat-icon class="" >remove_red_eye</mat-icon>
+                  </a>
+                </div>
+                
+                <!-- <a *ngIf="viewPathNew" [href]="viewPathNew" target="_blank">
+              <mat-icon class="position-absolute" style="right: 10px; top: 25%;">remove_red_eye</mat-icon>
+            </a> -->
+              </div>
+            </div>
+            <div
+              *ngIf="technicalOffForm.get('bank_cancelled_cheque')?.touched && technicalOffForm.get('bank_cancelled_cheque')?.value=='' ">
+              <div class="me-2 text-danger">Cancelled Cheque Required*</div>
+            </div>
+          </div>
+          <div class="col-12 mb-3">
+            <span class="inputIcon">
+              <input type="checkbox" #termsTick class="me-2 form-check-input" formControlName="termsAndCondition" (change)="termsAndCondition(termsTick.value)"> By clicking Submit ,you agree to <span class="text-primary ms-1">Terms and Conditions</span>
+            </span>
+          </div>
+          <div class="col-sm-12 mb-3">
+            <button type="submit" class="btn btn-blue w-100 " (click)="checkUserName(this.technicalOffForm.get('user_name')?.value,'3')" >VERIFY OTP</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<app-loader *ngIf="mainLoader"></app-loader>
+<app-loader *ngIf="mainLoader1"></app-loader>
+<app-loader *ngIf="mainLoader2"></app-loader>
+<app-loader *ngIf="mainLoader3"></app-loader>

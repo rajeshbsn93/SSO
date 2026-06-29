@@ -1,0 +1,334 @@
+<div class="login">
+  <div class="container">
+    <div class="card border-0">
+      <div class="text-center mb-3 mb-md-4">
+        <h1 class="mb-lg-3">LOG IN</h1>
+        <h5>Welcome ! Please login to your account.</h5>
+      </div>
+      <ul class="nav nav-tabs">
+        <li class="nav-item">
+          <a class="nav-link active text-nowrap" (click)="clearusername()" data-bs-toggle="tab" href="#usernameTab"><i
+              class="fa-solid fa-envelope"></i> USERNAME</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-bs-toggle="tab" (click)="clearmobile()" href="#otpTab"><i
+              class="fa-solid fa-mobile-screen-button"></i> OTP</a>
+        </li>
+      </ul>
+
+      <!-- Tab panes -->
+      <div class="tab-content">
+        <div class="tab-pane active" id="usernameTab">
+          <form [formGroup]="loginForm">
+            <div class="row">
+              <div class="col-sm-12 mb-3">
+                <span class="inputIcon">
+                  <input type="text" (change)="getUserRole(loginForm.value.username)" name="username" formControlName="username" class="form-control"
+                    placeholder="Enter your User Name or NSRS ID" [ngClass]="{
+                      'is-invalid': submitted && logincontrol['username'].errors
+                    }" />
+                  <i class="fa-solid fa-user"></i>
+                </span>
+                <div *ngIf="
+                    logincontrol['username'].touched ||
+                    (submitted && logincontrol['username'].invalid)
+                  " class="text-danger">
+                  <div *ngIf="
+                      logincontrol['username'].errors &&
+                      logincontrol['username'].errors['required']
+                    ">
+                    User Name is Required
+                  </div>
+                </div>
+                <div class="text-end" style="width: fit-content; float: right">
+                  <a href="javascript:void(0)" routerLink="/forgot-userid" class="forget">Forgot user ID?</a>
+                </div>
+              </div>
+              <div class="col-sm-12 mb-3">
+                <span class="inputIcon">
+                  <input [type]="password" name="password" formControlName="password" class="form-control"
+                    placeholder="Enter Your Password" [ngClass]="{
+                      'is-invalid': submitted && logincontrol['password'].errors
+                    }" appDisableClipboardCopyPaste/>
+                  <i class="fa-solid fa-key fa-rotate-180"></i>
+                  <div class="hideShoePwd" (click)="onClick()">
+                    <i class="fa fa-eye" aria-hidden="true" *ngIf="!showeye"></i>
+                    <i class="fa fa-eye-slash" aria-hidden="true" *ngIf="showeye"></i>
+                  </div>
+                </span>
+                <div *ngIf="
+                    logincontrol['password'].touched ||
+                    (submitted && logincontrol['password'].errors)
+                  " class="text-danger">
+                  <div *ngIf="
+                      logincontrol['password'].errors &&
+                      logincontrol['password'].errors['required']
+                    ">
+                    Password is Required
+                  </div>
+                  <!-- <small *ngIf="logincontrol['password'].errors && logincontrol['password'].errors['pattern']">Minimum eight characters, at least one uppercase letter, one lowercase letter, 
+                                        one number and one special character</small> -->
+                </div>
+                <div class="text-end" style="width: fit-content; float: right">
+                  <a href="javascript:void(0)" routerLink="/forgot-password" class="forget">Forgot Password?</a>
+                </div>
+              </div>
+              <div class="col-sm-12 mb-3" (click)="checkUserRole()" *ngIf="userRoleData.length>1">
+                <select class="form-select" formControlName="roleId">
+                  <option value="" selected>Select User Role</option>
+                  <option *ngFor="let item of userRoleData" [value]=item.role_id>{{item.role_name}}</option>
+                </select>
+                <div *ngIf="logincontrol['roleId'].touched || (submitted && logincontrol['roleId'].errors)" class="text-danger">
+                  <div *ngIf="logincontrol['roleId'].errors && logincontrol['roleId'].errors['required']">
+                    User Role is Required
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 mb-3 d-flex align-items-center">
+                <div class="captcha text-center">
+                  <!-- {{getcaptchaText}} -->
+                  <canvas id="capCan" height="50px"></canvas>
+                </div>
+                <!-- {{getcaptchaText}} -->
+                <div>
+                  <a href="javascript:void(0)" class="refreshcaptcha" (click)="refreshcaptha()">
+                    <mat-icon class="material-symbols-outlined" fontIcon="autorenew"></mat-icon>
+                  </a>
+                </div>
+              </div>
+              <div class="col-sm-6 mb-3">
+                <input type="text" name="logincaptcha" (keyup.enter)="getOtpLogin()" formControlName="logincaptcha"
+                  class="form-control" placeholder="Enter Captcha" required [ngClass]="{
+                    'is-invalid':
+                      submitted && logincontrol['logincaptcha'].errors
+                  }" />
+                <div *ngIf="
+                    logincontrol['logincaptcha'].touched ||
+                    (submitted && logincontrol['logincaptcha'].invalid)
+                  " class="text-danger">
+                  <div *ngIf="
+                      logincontrol['logincaptcha'].errors &&
+                      logincontrol['logincaptcha'].errors['required']
+                    ">
+                    Invalid Captcha!
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 mb-3">
+                <!-- <button
+                  type="button"
+                  (click)="login()"
+                  class="btn btn-blue w-100"
+                >
+                  LOG IN
+                </button> -->
+
+
+                <button type="button" (click)="getOtpLogin()" class="btn btn-blue w-100">
+                  GET OTP
+                </button>
+              </div>
+              <div class="col-sm-12 text-center">
+                <span class="regHere"> <strong>Don't have an account?</strong>
+                  <a class="resister ms-sm-2 ms-lg-3" routerLink="/registration">Register here</a></span>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="tab-pane fade" id="otpTab">
+          <form [formGroup]="loginFormPhone">
+            <div class="row">
+              <div class="col-sm-12 mb-3">
+                <span class="inputIcon">
+                  <!-- <input type="text" [(ngModel)]="phoneval"  (keyup.enter)="loginByPhone()" -->
+                  <input (blur)="GetUserDetail(loginFormPhone.value.mobile)" type="text" (keyup.enter)="loginByPhone()" [maxlength]="10"
+                    onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode >= 48 && event.charCode <= 57"
+                    name="mobile" formControlName="mobile" class="form-control" placeholder="Enter Your Mobile Number"
+                    [ngClass]="{
+                      'is-invalid':
+                        mobileSubmitted &&
+                        loginFormPhone.controls['mobile'].errors
+                    }" />
+                  <i class="fa-solid fa-mobile-screen-button"></i>
+                  <div *ngIf="
+                      loginFormPhone.controls['mobile'].touched ||
+                      (mobileSubmitted &&
+                        loginFormPhone.controls['mobile'].errors)
+                    " class="text-danger">
+                    <div *ngIf="
+                        loginFormPhone.controls['mobile'].errors &&
+                        loginFormPhone.controls['mobile'].errors['required']
+                      ">
+                      Mobile Number is Required
+                    </div>
+                    <div *ngIf="
+                        loginFormPhone.controls['mobile'].errors &&
+                        loginFormPhone.controls['mobile'].errors['pattern']
+                      ">
+                      Please Enter 10 digit Mobile Number.
+                    </div>
+                  </div>
+                  <div class="mb-3 mulusertxt" *ngIf="
+                      mulUserCheck &&
+                      loginFormPhone.value['mobile'] == mobileOtpLogin
+                    ">
+                    <span class="text-danger">Duplicate Account Exist with Registered Mobile
+                      Number.</span>
+                    <a routerLink="/contact"> Please contact Admin</a>
+                  </div>
+                </span>
+              </div>
+              <div class="col-sm-12 mb-3" *ngIf="getUserDetailData.length>1">
+                <select class="form-select" formControlName="loginidbyPhone">
+                  <option value="null" disabled>Select User</option>
+                  <option *ngFor="let item of getUserDetailData" [value]=item.loginid>{{item.nsrs_id}}- {{item.role_name}}</option>
+                </select>
+                <div *ngIf="loginFormPhone.controls['loginidbyPhone']?.touched || (mobileSubmitted && logincontrol['loginidbyPhone']?.errors)" class="text-danger">
+                  <div *ngIf="loginFormPhone.controls['loginidbyPhone'].errors && loginFormPhone.controls['loginidbyPhone'].errors['required']">
+                    User Role is Required
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 mb-3">
+                <button type="button" (click)="loginByPhone()" [disabled]="!loginFormPhone.valid"
+                  class="btn btn-blue w-100">
+                  SEND OTP
+                </button>
+              </div>
+              <div class="col-sm-12 text-center">
+                <span class="regHere">Don't have an account?
+                  <a class="resister ms-sm-2 ms-lg-3" routerLink="/registration">Register here</a></span>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #content let-modal>
+  <div class="modal-header d-block">
+    <div class="text-end">
+      <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+    </div>
+    <h4 class="modal-title text-center">Linked User IDs</h4>
+  </div>
+  <div class="modal-body">
+    <form [formGroup]="mulUserFormPopup" (ngSubmit)="submitMulUserPopupForm()">
+      <div class="table-ressponsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>USER NAME</th>
+              <th>USER TYPE</th>
+              <th>NAME</th>
+              <th>EMAIL</th>
+            </tr>
+          </thead>
+          <tbody *ngFor="let d of mulUserData">
+            <tr>
+              <td>
+                <input type="radio" formControlName="space" class="from-control" value="{{ d.user_id }}" required />
+              </td>
+              <td>{{ d.user_namee }}</td>
+              <td>{{ d.role_name }}</td>
+              <td>{{ d.name }}</td>
+              <td>{{ d.email_id }}</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="text-center">
+          <button type="submit" [disabled]="!mulUserFormPopup.valid" (click)="modal.dismiss('Cross click')"
+            class="btn btn-blue px-5 text-uppercase w-100">
+            CLICK TO LOGIN
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</ng-template>
+
+<ng-template #phoneOtp let-modal>
+  <div class="modal-header d-block">
+    <div class="text-end">
+      <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"
+        (click)="stopCounter()"></button>
+    </div>
+    <h4 class="modal-title text-center">Log In</h4>
+  </div>
+  <div class="modal-body">
+    <p class="text-center text-success">OTP sent successfully.</p>
+    <form [formGroup]="otpVerifyForm" (ngSubmit)="otpVerify()">
+      <div class="mb-3">
+        <input type="text" class="form-control" value="{{ this.loginFormPhone.value.mobile }}" readonly />
+      </div>
+      <div class="mb-3">
+        <input type="text" class="form-control" [maxlength]="6" formControlName="otp" placeholder="Please Enter OTP"
+          required />
+      </div>
+      <div class="text-center mb-3">
+        <button type="submit" [disabled]="!otpVerifyForm.valid" class="btn btn-blue px-4 w-100">
+          Confirm OTP
+        </button>
+      </div>
+      <p class="text-center">
+        Haven't received OTP?
+        <button class="btn btn-blue mx-2 border-0" href="javascript:void(0)" [disabled]="!resendOtpButton"
+          (click)="startCounter();resendOtp()">
+          Resend OTP
+        </button>
+        {{ counter }} sec &#9202;
+      </p>
+      <hr />
+      <div class="text-center mt-3">
+        <small><strong>Note:</strong> Your One Time Password(OTP) is confidential.
+          Please do not share it with anyone via e-mail, phone or any other
+          medium.</small>
+      </div>
+    </form>
+  </div>
+</ng-template>
+
+<ng-template #logInOtp let-modal>
+  <div class="otp-modal">
+    <form class="w-100">
+    <div class="otp-box">
+      <div class="text-end">
+        <button type="button" class="btn-close" aria-label="Close" (click)="onClose(modal)"
+          (click)="stopCounter()"></button>
+      </div>
+      <img src="assets/images/login-otp.svg" alt="OTP Icon" class="otp-icon" />
+      <h3>OTP Verification</h3>
+      <p class="welcome">Hello {{MFALoginData?.username}},</p>
+      <p class="instruction">
+        Please type the OTP as shared on your mobile {{ showMobile | emailPhoneNoMask: 'phone' }} and Email <br />
+        <strong>{{ showEmail | emailPhoneNoMask: 'email' }}</strong>
+      </p>
+
+      <div class="otp-inputs">
+        <ng-otp-input #otpInputRef class="input" [config]="otpConfig" [ngClass]="{ 'otp-error': otpError }" 
+          (onInputChange)="onOtpChange($event)" (keyup.enter)="submitOTP(modal,otpInputRef)">
+        </ng-otp-input>
+      </div>
+      <p *ngIf="otpError" class="error-text">Please enter a valid OTP.  {{otpErrorMsg}}</p>
+
+      <div class="resend-section">
+        <span>OTP not received? </span>
+        <!-- <a href="#" (click)="resendOTP()">RESEND</a> -->
+        <button class="resend-link" (click)="resendOTPWithEmailAndPhone(otpInputRef)" [disabled]="counter">
+          RESEND
+        </button>
+     <!-- &nbsp; &nbsp;   <span *ngIf="counterGetOtp > 0"> {{ counterGetOtp }}s</span> -->
+         &nbsp; &nbsp;   <span *ngIf="counter > 0"> {{ counter }}s</span>
+      </div>
+      <div class="submit-btn">
+        <button class="btn btn-blue w-100" (click)="submitOTP(modal,otpInputRef)">SUBMIT</button>
+      </div>
+    </div>
+    </form>
+  </div>
+  
+</ng-template>
+<app-loader *ngIf="loaderMain"></app-loader>

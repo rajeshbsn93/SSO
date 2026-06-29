@@ -1,0 +1,235 @@
+<div class="sportScientistSignin">
+  <div class="container">
+      <div class="card border-0">
+          <div class="text-center mb-3 mb-md-4">
+              <h1 class="mb-lg-3 mb-xl-4">Escort / Ramp Operator / Guide Runner / Loader / Wheeler Escort / Interpreter Registration </h1>
+              <h5>Welcome ! Please register your account.</h5>
+          </div>
+          <form [formGroup]="generateNsrsIdForm">
+            <div class="row justify-content-center align-items-center mb-3">
+              <div class="col-auto">
+                <div class="profile-image-competition-registration">
+                  <ng-container *ngIf="!hideProfileUpload; else hideProfile">
+                    <i (click)="fileInput.click()">
+                      <ng-container *ngIf="profilePicUrl; else demoProfilePic">
+                        <img [src]="profilePicUrl" class="img-fluid" alt="profile photo">
+                      </ng-container>            
+                      <ng-template #demoProfilePic >
+                        <img src="assets/images/placeholderProfile.png" class="img-fluid" alt="">
+                      </ng-template>
+                    
+                      <i class="fa-solid fa-plus profile-plus"  >
+                        <input type="file" class="form-control" #fileInput [hidden]="true" (change)="profilePicFileUpload(fileInput.files)" accept=".png, .jpg, .jpeg">
+                      </i>
+                    </i>
+                  </ng-container>
+                  <ng-template #hideProfile>
+                    <img [src]="profilePicUrl" class="img-fluid" alt="profile photo">
+                  </ng-template>
+                </div>
+                <div *ngIf="generateNsrsIdForm.get('img_path')?.touched && !generateNsrsIdForm.get('img_path')?.value">
+                  <div class="me-2 text-danger">Image Required</div>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12 mb-3">
+                  <mat-form-field class="w-100" appearance="fill">
+                    <mat-label>Name of the Escort / Ramp Operator / Guide Runner  / Loader / Wheeler Escort / Interpreter</mat-label>
+                    <input matInput formControlName="nameofSportScientist">
+                  </mat-form-field>
+                  <div *ngIf="f['nameofSportScientist'].touched && f['nameofSportScientist'].invalid" class="text-danger">
+                    <div *ngIf="f['nameofSportScientist'].errors && f['nameofSportScientist'].errors['required']">
+                      Name Required
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-6 mb-3">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Email</mat-label>
+                    <input matInput type="email" formControlName="sportScientistEmail" [readonly]="emailFieldDisabled">
+                  </mat-form-field>
+                  <div *ngIf="f['sportScientistEmail'].touched &&  f['sportScientistEmail'].invalid" class="text-danger">
+                    <div *ngIf="f['sportScientistEmail'].errors && f['sportScientistEmail'].errors['required']">
+                        Email is Required
+                    </div>
+                    <small *ngIf="f['sportScientistEmail'].errors && f['sportScientistEmail'].errors['email']">
+                      Invalid Email
+                    </small>
+                  </div>
+                </div>
+                <div class="col-sm-6 mb-3">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Phone No</mat-label>
+                    <input matInput formControlName="sportScientistPhoneNo" [maxlength]="10" [readonly]="mobileFieldDisabled">
+                  </mat-form-field>
+                  <div *ngIf="f['sportScientistPhoneNo'].touched && f['sportScientistPhoneNo'].invalid" class="text-danger">
+                    <div *ngIf="f['sportScientistPhoneNo'].errors && f['sportScientistPhoneNo'].errors['required']">
+                        Phone No Required
+                    </div>
+                    <small *ngIf="f['sportScientistPhoneNo'].errors && f['sportScientistPhoneNo'].errors['pattern']">
+                      Invalid Phone No
+                    </small>
+                  </div>
+                </div>
+                <div class="col-sm-6 mb-3">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Gender</mat-label>
+                    <mat-select formControlName="sportScientistGender">
+                      <mat-option *ngFor="let option of genderListData" [value]=option.value>{{option.name}}</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                  <div *ngIf="f['sportScientistGender'].touched && f['sportScientistGender'].invalid" class="text-danger">
+                    <div *ngIf="f['sportScientistGender'].errors && f['sportScientistGender'].errors['required']">
+                      Gender Required
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-6 mb-3">
+                  <mat-form-field class="example-full-width w-100" appearance="fill" (click)="dob.open()">
+                    <mat-label>Date of Birth</mat-label>
+                    <input matInput [matDatepicker]="dob" formControlName="dob" [min]="minDate" [max]="currentDate"
+                      (keyup.space)="dob.open()" (keyup.enter)="dob.open()" readonly>
+                    <mat-datepicker-toggle matSuffix [for]="dob"></mat-datepicker-toggle>
+                    <mat-datepicker #dob startView="multi-year"></mat-datepicker>
+                  </mat-form-field>
+                  <div *ngIf="f['dob'].touched && f['dob'].invalid" class="text-danger">
+                    <div *ngIf="f['dob'].errors && f['dob'].errors['required'] && !f['dob'].errors['matDatepickerParse']">
+                      Date of Birth Required
+                    </div>
+                    <div *ngIf="f['dob'].hasError('matDatepickerParse') || 
+                      f['dob'].hasError('matDatepickerMin') || 
+                      f['dob'].hasError('matDatepickerMax')">Invalid Date</div>
+                  </div>
+                </div>
+                <!-- <div class="col-sm-6 mb-3">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Entity</mat-label>
+                    <mat-select formControlName="entity">
+                      <mat-option>Entity</mat-option>
+                      <mat-option>Entity</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                  <div *ngIf="f['entity'].touched && f['entity'].invalid" class="text-danger">
+                    <div *ngIf="f['entity'].errors && f['entity'].errors['required']">
+                      Entity Required
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-6 mb-3">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Category</mat-label>
+                    <mat-select formControlName="category">
+                      <mat-option>Category</mat-option>
+                      <mat-option>Category</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                  <div *ngIf="f['category'].touched && f['category'].invalid" class="text-danger">
+                    <div *ngIf="f['category'].errors && f['category'].errors['required']">
+                      Category Required
+                    </div>
+                  </div>
+                </div> -->
+                <div class="col-sm-6 mb-3">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Password</mat-label>
+                    <input matInput [type]="passwordhide ? 'password' : 'text'" formControlName="password">
+                    <button type="button" mat-icon-button matSuffix (click)="passwordhide = !passwordhide" [attr.aria-label]="'Hide password'" [attr.aria-pressed]="passwordhide">
+                      <mat-icon>{{passwordhide ? 'visibility_off' : 'visibility'}}</mat-icon>
+                    </button>
+                  </mat-form-field>
+                  <div *ngIf="f['password'].touched &&  f['password'].invalid" class="text-danger">
+                    <div *ngIf="f['password'].errors && f['password'].errors['required']">
+                        Password is Required
+                    </div>
+                    <small *ngIf="f['password'].errors && f['password'].errors['pattern']">Minimum eight characters, at least one uppercase letter, one lowercase letter, 
+                        one number and one special character</small>
+                  </div>
+                </div>
+                <div class="col-sm-6 mb-3">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Confirm Password</mat-label>
+                    <input (paste)="false" matInput [type]="confirmPasswordhide ? 'password' : 'text'" formControlName="confirmPassword">
+                    <button type="button" mat-icon-button matSuffix (click)="confirmPasswordhide = !confirmPasswordhide"  [attr.aria-label]="'Hide password'" [attr.aria-pressed]="confirmPasswordhide">
+                      <mat-icon>{{confirmPasswordhide ? 'visibility_off' : 'visibility'}}</mat-icon>
+                    </button>
+                  </mat-form-field>
+                  <div class="text-danger" *ngIf="(f['confirmPassword'].dirty || f['confirmPassword']?.touched) && 
+                    generateNsrsIdForm.errors?.['notMatched']">Password and Confirm Password must be match</div>
+                  <div *ngIf="f['confirmPassword']?.touched && f['confirmPassword']?.invalid">
+                  <div class="text-danger" *ngIf="f['confirmPassword'].errors?.['required'] && !generateNsrsIdForm.errors?.['notMatched']">
+                  This field is required
+                  </div>
+                  </div>
+                </div>
+
+                <div class="col-sm-6 mb-3">
+                  <mat-form-field appearance="fill" class="w-100" *ngIf="SportScienceList$ | async">
+                    <mat-label>Category</mat-label>
+                    <mat-select [formControl]="sportScientistDiscipline">
+                      <mat-option *ngFor="let data of escortCategoryList" [value]="data.id">{{data.name}}</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                  <div *ngIf="f['sportScientistDiscipline'].touched && f['sportScientistDiscipline'].invalid" class="text-danger">
+                    <div *ngIf="f['sportScientistDiscipline'].errors && f['sportScientistDiscipline'].errors['required']">
+                      Category Required
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Select T-Shirt Size</mat-label>
+                    <mat-select  formControlName="tshirt_size">
+                      <mat-option  *ngFor="let shirt of trackShirtSize" [value]="shirt.value">{{shirt.text}}</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                  <div *ngIf="generateNsrsIdForm.get('tshirt_size')?.touched && generateNsrsIdForm.get('tshirt_size')?.errors?.['required']">
+                    <div class="me-2 text-danger">T-Shirt Size Required</div>
+                  </div>
+                </div>
+                <!-- <div class="col-sm-12">
+                  <hr>
+                  <p class="mb-2"><strong>Are you registering for</strong></p>
+                </div>
+                <div class="col-md-6 col-12 mb-3">
+                  <select #gameSelect class="form-select" formControlName="gametype_id" (change)="gamesChange(gameSelect.value)">
+                      <option value="" selected="selected">Select Khelo India Games</option>
+                      <option *ngFor="let data of gamesListData" [value]="data.id">{{data.name}}</option>
+                  </select>
+                  <div *ngIf="generateNsrsIdForm.get('gametype_id')?.touched && generateNsrsIdForm.get('gametype_id')?.errors?.['required']">
+                    <div class="me-2 text-danger">Required</div>
+                  </div>
+                </div>
+                <div class="col-md-6 col-12 mb-3 ">
+                  <select class="form-select" formControlName="part_state_uni">
+                      <option value="" selected="selected">Select Participating State/University</option>
+                      <option *ngFor="let data of state_UniListData" [value]="data.st_Uni_id">{{data.st_Uni_name}}</option>
+                  </select>
+                  <div *ngIf="generateNsrsIdForm.get('part_state_uni')?.touched && generateNsrsIdForm.get('part_state_uni')?.errors?.['required']">
+                    <div class="me-2 text-danger">Participating State/University Required</div>
+                  </div>
+                </div> -->
+
+                <!-- <div class="col-sm-6 mb-3">
+                  <mat-form-field appearance="fill" class="w-100">
+                    <mat-label>Type</mat-label>
+                    <mat-select formControlName="sportScientistType"  >
+                      <mat-option *ngFor="let sport of dropdownList" [value]="sport.item_id">{{sport.item_text}}</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                  <div *ngIf="generateNsrsIdForm.controls['sportScientistDiscipline'].touched && generateNsrsIdForm.controls['sportScientistDiscipline'].invalid" class="text-danger">
+                    <div *ngIf="generateNsrsIdForm.controls['sportScientistDiscipline'].errors && generateNsrsIdForm.controls['sportScientistDiscipline'].errors['required']">
+                      Type Required
+                    </div>
+                  </div>
+                </div> -->
+                <div class="col-sm-12 mb-3">
+                    <button type="button" (click)="generateNsrsId()" class="btn btn-blue w-100">GENERATE NSRS ID</button>
+                </div>
+            </div>
+        </form>
+      </div>      
+  </div>
+</div>
+
+<app-loader *ngIf="loader"></app-loader>

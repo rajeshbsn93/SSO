@@ -1,0 +1,268 @@
+// *{
+    //   font-family: 'Lato';
+    // }
+    
+    .academySignup {
+      padding: 114px 0 68px;
+      background: url(../../assets/images/login-bg.jpg) no-repeat center;
+      background-size: cover;
+      color: #707070;
+    
+      h1 {
+        color: #707070;
+        font-size: 31px;
+        font-weight: 600;
+        font-family: "lato", sans-serif;
+      }
+    
+      .card {
+        padding: 60px 112px;
+        box-shadow: 0 3px 25px #00000021;
+        border-radius: 15px;
+        max-width: 912px;
+        margin: 0 auto;
+      }
+      @media screen and (max-width:767px) {
+        .card{
+          padding: 60px 22px;
+        }
+      }
+    
+      .form-control,.form-select {
+        border-color: #ececec;
+        height: 50px;
+        outline: none;
+        box-shadow: none;
+    
+        &::placeholder {
+          color: #d5d5d5;
+        }
+      }
+    }
+    
+    .inputIcon {
+      position: relative;
+      display: block;
+    
+      .form-control {
+        // padding-left: 40px;
+      }
+    
+      i {
+        position: absolute;
+        top: 17px;
+        right: 15px;
+        color: #000;
+        cursor: pointer;
+      }
+    }
+    
+
+    .inputIconAdhar {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.inputIconAdhar input.form-control {
+  width: 100%;
+  padding-right: 40px; /* Give space for the icon inside input */
+  box-sizing: border-box;
+}
+
+.inputIconAdhar button[mat-icon-button] {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  padding: 0;
+  height: 24px;
+  width: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+}
+    .or {
+      position: relative;
+      margin: 20px 0 30px;
+    
+      span {
+        background: #fff;
+        position: relative;
+        font-size: 18px;
+        color: #000000;
+        font-weight: bold;
+        padding: 0 10px;
+      }
+    
+      &::before {
+        position: absolute;
+        content: "";
+        top: 12px;
+        left: 0;
+        right: 0;
+        border: 1px dashed #c5c5c5;
+      }
+    }
+    
+    .profile-image-competetion-registration{
+      height: 100px;
+      width: 100px;
+      border: 1px solid #CFCFCF;
+      border-radius: 50%;
+      position: relative;
+      img{
+        height: 100px;
+      width: 100px;
+      border-radius: 50%;
+      }
+      .profile-plus{
+        position: absolute;
+        bottom: 0;
+        right: 12%;
+        font-size: 12px;
+        height: 18px;
+        width: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background-color: #1f60ab !important;
+        color: #ffffff;
+      }
+    }
+    .inputFileUpload-wraper .uploadLevel{background-color: #F1F1F1;
+      cursor: pointer;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 6px 20px;
+    border-radius: 4px;
+    display: inline-block;cursor: pointer;}
+    .inputFileUpload-wraper .inputUpload{position: absolute;
+      cursor: pointer;
+    opacity: 0;
+    width: 100%;
+    left: 0;}
+    .inputFileUpload-wraper a{color: inherit;}
+    .inputFileUpload-wraper{min-height: 40px !important;}
+    .fa-solid.fa-eye{color: #4D4D4D;}
+    
+    .upload-button-text{
+      width: auto ;
+    }
+    .inputfileLevel{
+      width: auto;
+    }
+    
+    @media screen and (max-width:768px) {
+      .upload-button-text{
+        width: 100% ;
+      }
+      .inputfileLevel{
+        width: 100%;
+      }
+    }
+    
+    .blue-heading{
+      font-size: 18px;
+      font-weight: 700;
+      color: #000080;
+    }
+    .dark-heading-h3{
+      font-size: 16px !important;
+      font-weight: 700 !important;
+      color: #000000 !important;
+    }
+    
+    
+      /*******sweetAlert Custom Css for Generate NSRS Id********/
+      ::ng-deep .htmlcontainer-volunteer{margin: 0;
+        text-align: left;}
+    ::ng-deep .htmlcontainer-volunteer h3{font-size: 16px;
+        background: transparent;
+        color: green ;border-radius: 5px 5px 0 0;
+        padding: 8px;margin-bottom: 20px;text-transform: uppercase;
+      border-bottom: 1px solid #dedede; text-align: center;}
+    ::ng-deep .htmlcontainer-volunteer p{display: flex;
+        justify-content: center;
+        font-size: 14px;padding:  0 12px; margin-top: 8px;}
+    ::ng-deep .htmlcontainer-volunteer table{width: 100%;
+    font-size: 14px;border-collapse: collapse;}
+    ::ng-deep .htmlcontainer-volunteer table tr td{padding: 8px;width: 50%;}
+    
+    
+    
+    
+    ::ng-deep .mat-form-field-label {
+      color: lightgrey !important;
+    }
+    
+    ::ng-deep .btn-custom {
+    padding: 5px 12px !important;
+    }
+    ::ng-deep .swal2-actions{
+    margin-top: 2px !important;
+    }
+    
+    :host .eyeIcon{
+    font-family: 'Roboto', sans-serif;
+    }
+    
+    ::ng-deep .mat-form-field{
+    font-family: 'Lato';
+    }
+    
+    
+    ::ng-deep{
+      .mat-form-field-appearance-legacy .mat-form-field-wrapper {
+        padding-bottom: 0.25em;
+        padding-left: 10px;
+        padding-top: 0px;
+    }
+    
+    .mat-form-field-label-wrapper {
+      top: -1.1em;
+    }
+    }
+    
+    .radio-container {
+      min-height: 50px !important;
+    }
+    
+    
+    ::ng-deep .htmlcontainer-volunteer{margin: 0;
+      text-align: left;}
+    ::ng-deep .htmlcontainer-volunteer h3{font-size: 16px;
+      background: transparent;
+      color: green ;border-radius: 5px 5px 0 0;
+      padding: 8px;margin-bottom: 20px;text-transform: uppercase;
+    border-bottom: 1px solid #dedede; text-align: center;}
+    ::ng-deep .htmlcontainer-volunteer p{display: flex;
+      justify-content: center;
+      font-size: 14px;padding:  0 12px; margin-top: 8px;}
+    ::ng-deep .htmlcontainer-volunteer table{width: 100%;
+    font-size: 14px;border-collapse: collapse;}
+    ::ng-deep .htmlcontainer-volunteer table tr td{padding: 8px;width: 50%;}
+    
+    .text-danger{
+      span{
+        font-size: 12px;
+        margin-left: 10px;
+        position: absolute;
+      }
+    }
+    .inputFileUpload-wraper,
+    .inputfileLevel {
+      cursor: pointer;
+    }
+    
+    ::ng-deep .mat-checkbox-checked:not(.mat-checkbox-disabled).mat-accent .mat-ripple-element, ::ng-deep .mat-checkbox:active:not(.mat-checkbox-disabled).mat-accent .mat-ripple-element {
+      background: #1f60ab;
+    }
+    ::ng-deep .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background, ::ng-deep .mat-checkbox-checked.mat-accent .mat-checkbox-background {
+      background-color: #1f60ab;
+    }
